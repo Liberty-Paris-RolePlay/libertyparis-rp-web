@@ -1,0 +1,19 @@
+{
+    "color": "#00e0ff",
+    "subtitle": "La magie de paris prend vie sur notre serveur",
+    "footer_description": "Notre serveur est principalement bas\u00e9 sur la ville de Paris. Nous poss\u00e8dons une map modifi\u00e9 avec des batiments ressemblant \u00e0 la ville.",
+    "footer_links": [
+        {
+            "name": "Workshop",
+            "value": "https://workshop.libertyparis-rp.fr"
+        },
+        {
+            "name": "Boutique",
+            "value": "https://boutique.libertyparis-rp.fr"
+        },
+        {
+            "name": "Discord",
+            "value": "https://discord.libertyparis-rp.fr"
+        }
+    ]
+}

@@ -1,9 +1,7 @@
 #!/bin/sh
+set -eu
 
-# Copy .env.example to .env if it doesn't exist
-if [ ! -f /var/www/azuriom/.env ]; then
-    cp /var/www/azuriom/.env.example /var/www/azuriom/.env
-    echo "Created .env file from .env.example"
-fi
+mkdir -p storage/app/public
+chown www-data:www-data storage/app storage/app/public
 
-exec "$@"
+exec docker-php-entrypoint "$@"

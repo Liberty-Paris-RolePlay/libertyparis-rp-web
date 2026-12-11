@@ -1,0 +1,16 @@
+{
+    "id": "rcon",
+    "name": "Rcon",
+    "description": "Plugin for Azuriom",
+    "azuriom_api": "1.0.0",
+    "version": "0.2.0",
+    "url": "",
+    "authors": [
+        "LiveviL (LiveviL#5042)"
+    ],
+    "providers": [
+        "\\Azuriom\\Plugin\\Rcon\\Providers\\RconServiceProvider",
+        "\\Azuriom\\Plugin\\Rcon\\Providers\\RouteServiceProvider"
+    ],
+    "apiId": 78
+}

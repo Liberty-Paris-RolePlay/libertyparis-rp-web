@@ -31,10 +31,6 @@ Route::prefix('settings')->name('settings.')->middleware('can:admin.settings')->
     Route::post('/cache/advanced/clear', [SettingsController::class, 'disableAdvancedCache'])->name('cache.advanced.clear');
 
     Route::get('/performance', [SettingsController::class, 'performance'])->name('performance');
-
-    // GET is expected for the link-storage and migrate routes: they must be executed easily if
-    // needed, and these actions are always safe to execute without any undesirable side effects.
-    // Moreover, basic admin permission is required, restricting any unwanted (but harmless) usage.
     Route::get('/storage/link', [SettingsController::class, 'linkStorage'])->name('link-storage');
     Route::get('/migrate', [SettingsController::class, 'migrate'])->name('migrate');
 
@@ -94,18 +90,15 @@ Route::prefix('update')->name('update.')->middleware('can:admin.update')->group(
 Route::resource('navbar-elements', NavbarController::class)->except('show')->middleware('can:admin.navbar');
 Route::post('/navbar-elements/order', [NavbarController::class, 'updateOrder'])->name('navbar-elements.update-order')->middleware('can:admin.navbar');
 
-Route::resource('social-links', SocialLinkController::class)->except('show')->middleware('can:admin.settings');
-Route::post('/social-links/order', [SocialLinkController::class, 'updateOrder'])->name('social-links.update-order')->middleware('can:admin.settings');
+Route::resource('social-links', SocialLinkController::class)->except('show');
+Route::post('/social-links/order', [SocialLinkController::class, 'updateOrder'])->name('social-links.update-order');
 
 Route::resource('users', UserController::class)->except('show')->middleware(['can:admin.users', 'throttle:20,1']);
 Route::post('/users/notify', [UserController::class, 'notify'])->name('users.notify.all')->middleware('can:admin.users');
 Route::post('/users/{user}/notify', [UserController::class, 'notify'])->name('users.notify')->middleware('can:admin.users');
-Route::middleware('can:admin.roles')->group(function () {
-    Route::post('/roles/power', [RoleController::class, 'updatePower'])->name('roles.update-power');
-    Route::post('/roles/settings', [RoleController::class, 'updateSettings'])->name('roles.settings');
-    Route::post('/roles/{role}/duplicate', [RoleController::class, 'duplicate'])->name('roles.duplicate');
-    Route::resource('roles', RoleController::class)->except('show');
-});
+Route::resource('roles', RoleController::class)->except('show')->middleware('can:admin.roles');
+Route::post('/roles/power', [RoleController::class, 'updatePower'])->name('roles.update-power')->middleware('can:admin.roles');
+Route::post('/roles/settings', [RoleController::class, 'updateSettings'])->name('roles.settings')->middleware('can:admin.roles');
 
 Route::resource('bans', BanController::class)->only('index')->middleware('can:admin.users');
 Route::resource('users.bans', BanController::class)->only(['store', 'destroy'])->middleware('can:admin.users');
@@ -115,19 +108,16 @@ Route::resource('posts', PostController::class)->except('show')->middleware('can
 Route::resource('images', ImageController::class)->except('show')->middleware('can:admin.images');
 Route::resource('redirects', RedirectController::class)->except('show')->middleware('can:admin.redirects');
 
-Route::resource('pages.attachments', PageAttachmentController::class)->only('store')->middleware('can:admin.pages');
-Route::resource('posts.attachments', PostAttachmentController::class)->only('store')->middleware('can:admin.posts');
-Route::post('pages/attachments/{pendingId}', [PageAttachmentController::class, 'pending'])->name('pages.attachments.pending')->middleware('can:admin.pages');
-Route::post('posts/attachments/{pendingId}', [PostAttachmentController::class, 'pending'])->name('posts.attachments.pending')->middleware('can:admin.posts');
+Route::resource('pages.attachments', PageAttachmentController::class)->only('store');
+Route::resource('posts.attachments', PostAttachmentController::class)->only('store');
+Route::post('pages/attachments/{pendingId}', [PageAttachmentController::class, 'pending'])->name('pages.attachments.pending');
+Route::post('posts/attachments/{pendingId}', [PostAttachmentController::class, 'pending'])->name('posts.attachments.pending');
 
-Route::middleware('can:admin.servers')->group(function () {
-    Route::resource('servers', ServerController::class)->except('show');
-    Route::post('/servers/{server}/verify/azlink', [ServerController::class, 'verifyAzLink'])->name('servers.verify-azlink');
-    Route::post('/servers/default', [ServerController::class, 'changeDefault'])->name('servers.change-default');
-});
+Route::resource('servers', ServerController::class)->except('show');
+Route::post('/servers/{server}/verify/azlink', [ServerController::class, 'verifyAzLink'])->name('servers.verify-azlink');
+Route::post('/servers/default', [ServerController::class, 'changeDefault'])->name('servers.change-default');
 
-Route::post('/logs/settings', [ActionLogController::class, 'updateSettings'])->name('logs.settings')->middleware('can:admin.logs');
-Route::post('/logs/clear', [ActionLogController::class, 'clear'])->name('logs.clear')->middleware('can:admin.logs');
+Route::post('logs/clear', [ActionLogController::class, 'clear'])->name('logs.clear')->middleware('can:admin.logs');
 Route::resource('logs', ActionLogController::class)->only(['index', 'show'])->middleware('can:admin.logs');
 
 Route::fallback([AdminController::class, 'fallback']);

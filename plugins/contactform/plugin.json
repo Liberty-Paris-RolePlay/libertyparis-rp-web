@@ -1,0 +1,16 @@
+{
+    "id": "contactform",
+    "name": "ContactForm",
+    "description": "ContactForm is a Plugin for Azuriom",
+    "version": "1.0.4",
+    "url": "https:\/\/market.azuriom.com\/resources\/116",
+    "authors": [
+        "RiekMedia Development - https:\/\/riekmedia.dev"
+    ],
+    "azuriom_api": "1.0.0",
+    "providers": [
+        "\\Azuriom\\Plugin\\ContactForm\\Providers\\ContactFormServiceProvider",
+        "\\Azuriom\\Plugin\\ContactForm\\Providers\\RouteServiceProvider"
+    ],
+    "apiId": 116
+}

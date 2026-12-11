@@ -31,11 +31,11 @@ class PluginDisableCommand extends Command
         if (! $plugins->disable($id)) {
             $this->error('Unable to disable plugin with id '.$id);
 
-            return self::FAILURE;
+            return 1;
         }
 
         $this->info('Plugin "'.$id.'" disabled.');
 
-        return self::SUCCESS;
+        return 0;
     }
 }

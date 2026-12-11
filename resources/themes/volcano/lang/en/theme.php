@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'news_title'         => 'News',
+    'presentation_title' => 'About',
+    'footer_links_title' => 'Links',
+    'socials_title'      => 'Follow us',
+    'posts_empty'        => 'No news yet. Check back soon!',
+    'online_player'      => 'Player online',
+    'online_players'     => 'Players online',
+    'unique_players'     => 'Registered players',
+    'record_players'     => 'Record players',
+
+    'config' => [
+        'subtitle'              => 'Home subtitle',
+        'server_ip'             => 'Server IP',
+        'footer_description'    => 'Footer description',
+        'footer_links'          => 'Footer links',
+        'use_stats'             => 'Show server stats',
+        'stats_unique_players'  => 'Registered players count',
+        'stats_record_players'  => 'Record players count',
+        'use_presentation'      => 'Show presentation section',
+        'home_description'      => 'Presentation text',
+        'trailler_yt_link'      => 'YouTube trailer link',
+        'use_news'              => 'Show news section',
+        'features_title'        => 'Features section title',
+        'features_1_icon'       => 'Feature 1 icon (bootstrap-icons name)',
+        'features_1_title'      => 'Feature 1 title',
+        'features_1_text'       => 'Feature 1 text',
+        'features_2_icon'       => 'Feature 2 icon',
+        'features_2_title'      => 'Feature 2 title',
+        'features_2_text'       => 'Feature 2 text',
+        'features_3_icon'       => 'Feature 3 icon',
+        'features_3_title'      => 'Feature 3 title',
+        'features_3_text'       => 'Feature 3 text',
+        'use_features'          => 'Show features section',
+    ],
+
+    'social' => [
+        'twitter'   => 'Twitter',
+        'youtube'   => 'YouTube',
+        'discord'   => 'Discord',
+        'steam'     => 'Steam',
+        'teamspeak' => 'TeamSpeak',
+        'instagram' => 'Instagram',
+    ],
+];

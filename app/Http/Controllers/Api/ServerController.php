@@ -5,6 +5,7 @@ namespace Azuriom\Http\Controllers\Api;
 use Azuriom\Games\Steam\SteamID;
 use Azuriom\Http\Controllers\Controller;
 use Azuriom\Http\Resources\ServerCollection;
+use Azuriom\Models\Role;
 use Azuriom\Models\Server;
 use Azuriom\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
@@ -115,7 +116,7 @@ class ServerController extends Controller
             'email' => ['sometimes', 'nullable', 'max:100', 'unique:users'],
             'game_id' => ['required', 'string', 'max:100', 'unique:users'],
             'password' => ['sometimes', 'string'],
-            'ip' => ['sometimes', 'exclude', 'nullable'],
+            'ip' => ['sometimes', 'nullable'],
         ]);
 
         $name = $request->input('name');
@@ -128,9 +129,10 @@ class ServerController extends Controller
         }
 
         $user = User::forceCreate([
-            ...$data,
+            ...Arr::except($data, 'ip'),
             'email' => $request->input('email'),
             'password' => $request->input('password', Str::random(32)),
+            'role_id' => Role::defaultRoleId(),
             'last_login_ip' => $request->input('ip'),
             'last_login_at' => now(),
         ]);
@@ -227,7 +229,7 @@ class ServerController extends Controller
     public function setMoney(Request $request, User $user)
     {
         return $this->editMoney($request, $user, function (float $amount) use ($user) {
-            $user->forceFill(['money' => $amount])->save();
+            $user->update(['money' => $amount]);
         });
     }
 

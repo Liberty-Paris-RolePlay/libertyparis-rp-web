@@ -22,7 +22,7 @@ Route::prefix('user')->namespace('Azuriom\\Http\\Controllers')->group(function (
 });
 
 Route::prefix('user')->group(function () {
-    Route::middleware('throttle:6,1')->group(function () {
+    Route::middleware('throttle:oauth')->group(function () {
         Route::get('/login/callback', [LoginController::class, 'handleProviderCallback'])->name('login.callback');
     });
 
@@ -36,7 +36,7 @@ Route::prefix('users')->name('users.')->middleware('auth')->group(function () {
     Route::get('/search', [UserController::class, 'search'])->name('search');
 });
 
-Route::post('/profile/theme', [ProfileController::class, 'theme'])->name('profile.theme'); // client-side only, no middleware
+Route::post('/profile/theme', [ProfileController::class, 'theme'])->name('profile.theme');
 
 Route::prefix('profile')->name('profile.')->middleware('auth')->group(function () {
     Route::get('/', [ProfileController::class, 'index'])->name('index');

@@ -58,11 +58,6 @@
                                         <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
                                         @enderror
                                     </div>
-                                @else
-                                    <div class="mb-3">
-                                        <label class="form-label" for="emailInput">{{ trans('auth.email') }}</label>
-                                        <input type="email" class="form-control" id="emailInput" value="{{ Str::mask($user->email ?? '', '*', 2, -2) }}" disabled>
-                                    </div>
                                 @endcan
                             </div>
 
@@ -84,13 +79,13 @@
 
                         <div class="mb-3">
                             <label class="form-label" for="roleSelect">{{ trans('messages.fields.role') }}</label>
-                            <select class="form-select @error('role') is-invalid @enderror" id="roleSelect" name="role" @disabled($user->isDeleted())>
+                            <select class="form-select @error('role_id') is-invalid @enderror" id="roleSelect" name="role" @disabled($user->isDeleted())>
                                 @foreach($roles as $role)
                                     <option value="{{ $role->id }}" @selected($user->role->is($role))>{{ $role->name }}</option>
                                 @endforeach
                             </select>
 
-                            @error('role')
+                            @error('role_id')
                             <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
                             @enderror
                         </div>
@@ -207,7 +202,11 @@
                                     <input type="text" class="form-control" id="forcePassword" value="{{ trans('admin.users.password.forced') }}" disabled>
                                 @else
                                     <div class="input-group mb-3">
-                                        <input type="text" class="form-control" id="forcePassword" value="{{ format_date_compact($user->password_changed_at) }}" disabled>
+                                        @if($user->password_changed_at->eq($user->created_at))
+                                            <input type="text" class="form-control" id="forcePassword" value="{{ trans('messages.unknown') }}" disabled>
+                                        @else
+                                            <input type="text" class="form-control" id="forcePassword" value="{{ format_date_compact($user->password_changed_at) }}" disabled>
+                                        @endif
 
                                         <button class="btn btn-outline-danger" type="submit">
                                             {{ trans('admin.users.password.force') }}

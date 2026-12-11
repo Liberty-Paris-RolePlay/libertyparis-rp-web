@@ -1,0 +1,40 @@
+/* ================================================
+   VOLCANO THEME - Support
+   ================================================ */
+
+.support-ticket-show {
+    .card {
+        border: 1px solid rgba(232, 48, 0, 0.2) !important;
+        background-color: $color-card;
+        color: $color-white;
+
+        .card-header {
+            background: linear-gradient(
+                90deg,
+                $color-accent-dark,
+                rgba(232, 48, 0, 0.5)
+            );
+            color: $color-white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: none;
+        }
+
+        .card-body {
+            background-color: $color-card;
+        }
+    }
+
+    .message-mine .card-header {
+        background: linear-gradient(
+            90deg,
+            rgba(140, 21, 0, 0.6),
+            $color-accent-dark
+        );
+    }
+
+    .message-others .card-header {
+        background-color: $color-secondary;
+    }
+}

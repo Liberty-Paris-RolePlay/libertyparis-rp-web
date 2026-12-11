@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'subtitle'              => 'nullable|string',
+    'footer_description'    => 'nullable|string',
+    'footer_links'          => 'nullable|array',
+    'use_stats'             => 'nullable|string',
+    'stats_unique_players'  => 'nullable|string',
+    'stats_record_players'  => 'nullable|string',
+    'use_presentation'      => 'nullable|string',
+    'home_description'      => 'nullable|string',
+    'trailler_yt_link'      => 'nullable|string',
+    'use_news'              => 'nullable|string',
+    'use_features'          => 'nullable|string',
+    'features_title'        => 'nullable|string',
+    'features_1_icon'       => 'nullable|string',
+    'features_1_title'      => 'nullable|string',
+    'features_1_text'       => 'nullable|string',
+    'features_2_icon'       => 'nullable|string',
+    'features_2_title'      => 'nullable|string',
+    'features_2_text'       => 'nullable|string',
+    'features_3_icon'       => 'nullable|string',
+    'features_3_title'      => 'nullable|string',
+    'features_3_text'       => 'nullable|string',
+];

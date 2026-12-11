@@ -1,0 +1,10 @@
+{
+    "name": "azuriom/staff",
+    "type": "azuriom-plugin",
+    "description": "Plugin Staff for Azuriom",
+    "autoload": {
+        "psr-4": {
+            "Azuriom\\Plugin\\Staff\\": "src/"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "id": "memberlist",
+    "name": "Memberlist",
+    "description": "Memberlist is a Plugin for Azuriom",
+    "version": "1.1.2",
+    "url": "https:\/\/market.azuriom.com\/resources\/113",
+    "authors": [
+        "RiekMedia Development - https:\/\/riekmedia.dev"
+    ],
+    "azuriom_api": "1.0.0",
+    "providers": [
+        "\\Azuriom\\Plugin\\Memberlist\\Providers\\MemberlistServiceProvider",
+        "\\Azuriom\\Plugin\\Memberlist\\Providers\\RouteServiceProvider"
+    ],
+    "apiId": 113
+}

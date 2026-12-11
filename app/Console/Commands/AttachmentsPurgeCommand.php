@@ -27,7 +27,7 @@ class AttachmentsPurgeCommand extends Command
      *
      * @throws \LogicException
      */
-    public function handle(): int
+    public function handle()
     {
         $time = now()->subDay();
 
@@ -52,7 +52,5 @@ class AttachmentsPurgeCommand extends Command
         }
 
         $this->info("{$count} attachments and {$pendingCount} pending attachments was deleted.");
-
-        return self::SUCCESS;
     }
 }

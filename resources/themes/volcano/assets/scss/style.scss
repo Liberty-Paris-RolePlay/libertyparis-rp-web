@@ -1,0 +1,782 @@
+/* ================================================
+   VOLCANO THEME - Volcanic Gaming
+   Rewritten for Azuriom
+   ================================================ */
+
+/* --- Palette --- */
+$color-primary: #0e0a0a; /* deepest volcanic rock */
+$color-secondary: #1c1211; /* cooled lava surface */
+$color-card: #211615; /* card / panel */
+$color-accent: #e83000; /* molten lava primary */
+$color-accent-glow: #ff5722; /* bright ember glow */
+$color-accent-dark: #8c1500; /* deep magma */
+$color-accent-2: #ff8c42; /* ember orange */
+
+$color-white: #ede0d8; /* warm ash white */
+$color-gray: #9a8e84; /* volcanic ash gray */
+$color-red: #ff3d3d;
+$color-green: #4caf50;
+
+/* Bootstrap variable overrides via CSS custom properties */
+:root {
+    --bs-body-bg: #{$color-primary};
+    --bs-body-color: #{$color-white};
+    --bs-primary: #{$color-accent};
+    --bs-primary-rgb: 232, 48, 0;
+    --bs-secondary: #{$color-secondary};
+    --bs-secondary-rgb: 28, 18, 17;
+    --bs-dark: #{$color-primary};
+    --bs-dark-rgb: 14, 10, 10;
+    --bs-link-color: #{$color-accent-glow};
+    --bs-link-hover-color: #{$color-accent-2};
+    --bs-border-color: #{$color-accent-dark};
+    --bs-dropdown-bg: #{$color-card};
+    --bs-dropdown-color: #{$color-white};
+    --bs-dropdown-link-color: #{$color-white};
+    --bs-dropdown-link-hover-bg: #{$color-accent-dark};
+    --bs-dropdown-link-hover-color: #{$color-white};
+    --bs-dropdown-link-active-bg: #{$color-accent};
+    --bs-dropdown-link-active-color: #{$color-white};
+    --bs-navbar-color: #{$color-white};
+    --bs-navbar-active-color: #{$color-accent-glow};
+    --bs-card-bg: #{$color-card};
+    --bs-card-border-color: #{$color-accent-dark};
+    --bs-table-bg: transparent;
+    --bs-table-color: #{$color-white};
+    --bs-table-border-color: rgba(232, 48, 0, 0.2);
+    --bs-modal-bg: #{$color-card};
+    --bs-modal-color: #{$color-white};
+    --bs-list-group-bg: #{$color-card};
+    --bs-list-group-color: #{$color-white};
+    --bs-list-group-border-color: rgba(232, 48, 0, 0.2);
+    --bs-list-group-active-bg: #{$color-accent-dark};
+    --bs-list-group-active-color: #{$color-white};
+    --bs-list-group-active-border-color: #{$color-accent};
+    --bs-list-group-action-hover-bg: rgba(232, 48, 0, 0.12);
+    --bs-list-group-action-hover-color: #{$color-accent-glow};
+    --bs-list-group-action-active-bg: rgba(232, 48, 0, 0.2);
+    --bs-list-group-disabled-bg: #{$color-secondary};
+    --bs-list-group-disabled-color: #{$color-gray};
+    --bs-nav-tabs-border-color: rgba(232, 48, 0, 0.3);
+    --bs-nav-tabs-link-active-bg: #{$color-card};
+    --bs-nav-tabs-link-active-color: #{$color-accent-glow};
+    --bs-input-bg: #{$color-secondary};
+    --bs-input-color: #{$color-white};
+    --bs-input-border-color: rgba(232, 48, 0, 0.4);
+    --bs-input-focus-border-color: #{$color-accent};
+    --bs-badge-color: #{$color-white};
+    --bs-breadcrumb-bg: #{$color-card};
+    --bs-breadcrumb-divider-color: #{$color-gray};
+    --bs-breadcrumb-item-active-color: #{$color-accent-glow};
+    --bs-pagination-bg: #{$color-card};
+    --bs-pagination-border-color: #{$color-accent-dark};
+    --bs-pagination-color: #{$color-white};
+    --bs-pagination-hover-bg: #{$color-accent-dark};
+    --bs-pagination-hover-color: #{$color-white};
+    --bs-pagination-active-bg: #{$color-accent};
+    --bs-pagination-active-border-color: #{$color-accent};
+    --bs-alert-border-color: #{$color-accent-dark};
+}
+
+/* --- Lava glow keyframe --- */
+@keyframes lava-pulse {
+    0% {
+        box-shadow: 0 0 6px 0 rgba(232, 48, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 18px 4px rgba(255, 87, 34, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 6px 0 rgba(232, 48, 0, 0.4);
+    }
+}
+
+@keyframes go-to-bottom-anim {
+    0% {
+        transform: scale(1);
+    }
+    75% {
+        transform: translate3d(0, -12px, 0) scale(1.01);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================================================
+   BASE CSS
+   ================================================ */
+
+body {
+    overflow-x: hidden !important;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    font-family: "Rubik", sans-serif;
+    background-image: radial-gradient(
+        ellipse 120% 60% at 50% 100%,
+        rgba(140, 21, 0, 0.12) 0%,
+        transparent 70%
+    );
+}
+
+body ::selection {
+    background: $color-accent;
+    color: $color-white;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    padding-inline-end: 0;
+    margin-block-start: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+    padding-inline-start: 0;
+}
+
+li {
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+    color: $color-white;
+
+    &:hover {
+        text-decoration: none;
+        color: $color-accent-glow;
+    }
+
+    &:active {
+        background-color: transparent !important;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: $color-primary;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, $color-accent, $color-accent-dark);
+    border-radius: 3px;
+}
+
+/* ================================================
+   TABLE — Gaming Volcano Style
+   ================================================ */
+
+.table-responsive {
+    border: 1px solid $color-accent-dark;
+    overflow-x: auto;
+}
+
+.table {
+    overflow: auto;
+    --bs-table-bg: #{$color-card};
+    --bs-table-color: #{$color-white};
+    --bs-table-border-color: rgba(232, 48, 0, 0.2);
+    --bs-table-hover-bg: rgba(232, 48, 0, 0.08);
+    --bs-table-hover-color: #{$color-white};
+    --bs-table-striped-bg: rgba(0, 0, 0, 0.15);
+    --bs-table-striped-color: #{$color-white};
+    --bs-table-active-bg: rgba(232, 48, 0, 0.15);
+}
+
+table {
+    width: 100%;
+    min-width: auto;
+    text-align: start;
+    border: none;
+    margin: 0;
+    border-spacing: 0;
+    padding: 0;
+    background-color: $color-card;
+    border-collapse: collapse;
+    color: $color-white;
+    border-radius: 0;
+    font-weight: normal;
+
+    td,
+    th {
+        border-top: none !important;
+        color: $color-white !important;
+    }
+
+    thead {
+        color: $color-white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 12px;
+        background: linear-gradient(
+            135deg,
+            $color-accent-dark 0%,
+            #5a0d00 100%
+        );
+        position: relative;
+
+        th {
+            padding: 14px 16px;
+            text-align: start;
+            border: none !important;
+            font-weight: 700;
+            color: $color-white !important;
+            border-right: 1px solid rgba(232, 48, 0, 0.25) !important;
+
+            &:last-child {
+                border-right: none !important;
+            }
+        }
+
+        /* Lava bottom border on thead */
+        tr {
+            border-bottom: 2px solid $color-accent !important;
+            box-shadow: 0 2px 10px rgba(232, 48, 0, 0.35);
+        }
+    }
+
+    tbody {
+        background-color: $color-secondary;
+
+        tr {
+            border-left: 3px solid transparent;
+            transition:
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+
+            &:hover {
+                border-left-color: $color-accent;
+                background-color: rgba(232, 48, 0, 0.07) !important;
+
+                td {
+                    background-color: transparent !important;
+                    color: $color-white !important;
+                }
+            }
+        }
+
+        td {
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(232, 48, 0, 0.1) !important;
+            font-weight: normal;
+        }
+    }
+
+    /* Striped rows */
+    &.table-striped tbody tr:nth-child(odd) {
+        background-color: rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* ================================================
+   CARD
+   ================================================ */
+
+.card {
+    background-color: transparent;
+    border: 1px solid rgba(232, 48, 0, 0.2) !important;
+
+    .card-header {
+        background-color: $color-card;
+        border-radius: 0 !important;
+        border-bottom: 2px solid $color-accent-dark !important;
+        font-weight: bold;
+        font-size: 18px;
+        color: $color-white;
+    }
+}
+
+.shadow-sm {
+    box-shadow: none !important;
+}
+
+.card-body {
+    background-color: $color-card;
+}
+
+/* ================================================
+   MISC BOOTSTRAP OVERRIDES
+   ================================================ */
+
+.btn-link {
+    color: $color-accent-glow;
+    transition: color 0.3s ease-in-out;
+
+    &:hover {
+        color: $color-accent-2;
+    }
+}
+
+.breadcrumb {
+    background-color: $color-card;
+    padding: 8px 16px;
+    border-left: 3px solid $color-accent;
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: $color-gray;
+    }
+
+    .breadcrumb-item.active {
+        color: $color-accent-glow;
+    }
+}
+
+.editor-toolbar {
+    border-top: 1px solid $color-accent-dark !important;
+    border-left: 1px solid $color-accent-dark !important;
+    border-right: 1px solid $color-accent-dark !important;
+    background-color: $color-secondary !important;
+
+    i {
+        color: $color-accent-glow !important;
+    }
+
+    button:hover,
+    button.active {
+        background-color: $color-accent-dark !important;
+    }
+}
+
+.CodeMirror {
+    background-color: $color-secondary !important;
+    color: $color-white !important;
+    border: 1px solid $color-accent-dark !important;
+}
+
+/* ================================================
+   ALERTS
+   ================================================ */
+
+.alert {
+    border-left: 4px solid $color-accent;
+    background-color: $color-card;
+    color: $color-white;
+    border-radius: 0;
+
+    &-success {
+        border-color: $color-green;
+        background-color: rgba(76, 175, 80, 0.1);
+    }
+
+    &-danger {
+        border-color: $color-red;
+        background-color: rgba(255, 61, 61, 0.1);
+    }
+
+    &-warning {
+        border-color: $color-accent-2;
+        background-color: rgba(255, 140, 66, 0.1);
+    }
+
+    &-info {
+        border-color: #29b6f6;
+        background-color: rgba(41, 182, 246, 0.1);
+    }
+}
+
+/* ================================================
+   TABS
+   ================================================ */
+
+.tab-content {
+    padding-top: 15px;
+    background-color: $color-card !important;
+}
+
+.nav-tabs {
+    border-bottom: 2px solid $color-accent-dark;
+
+    .nav-link {
+        color: $color-gray;
+        border: none;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease-in-out;
+        border-radius: 0;
+
+        &:hover {
+            color: $color-white;
+            border-bottom-color: $color-accent-dark;
+            background-color: transparent;
+        }
+    }
+
+    .nav-link.active,
+    .nav-item.show .nav-link {
+        color: $color-accent-glow !important;
+        background-color: $color-card !important;
+        border-color: transparent transparent $color-accent !important;
+    }
+}
+
+.list-group {
+    --bs-list-group-bg: #{$color-card};
+    --bs-list-group-color: #{$color-white};
+    --bs-list-group-border-color: rgba(232, 48, 0, 0.2);
+    --bs-list-group-active-bg: #{$color-accent-dark};
+    --bs-list-group-active-color: #{$color-white};
+    --bs-list-group-active-border-color: #{$color-accent};
+    --bs-list-group-action-hover-bg: rgba(232, 48, 0, 0.12);
+    --bs-list-group-action-hover-color: #{$color-accent-glow};
+    --bs-list-group-action-active-bg: rgba(232, 48, 0, 0.2);
+    --bs-list-group-disabled-bg: #{$color-secondary};
+    --bs-list-group-disabled-color: #{$color-gray};
+}
+
+.list-group-flush > .list-group-item {
+    background-color: $color-card;
+    color: $color-white;
+    border-color: rgba(232, 48, 0, 0.15);
+}
+
+.list-group-item {
+    background-color: $color-card;
+    color: $color-white;
+    border-color: rgba(232, 48, 0, 0.15);
+
+    &.active {
+        background-color: $color-accent-dark !important;
+        border-color: $color-accent !important;
+        color: $color-white !important;
+    }
+}
+
+/* ================================================
+   PAGINATION
+   ================================================ */
+
+.pagination {
+    .page-item {
+        .page-link {
+            background-color: $color-card;
+            border-color: $color-accent-dark;
+            color: $color-white;
+            transition: all 0.2s ease-in-out;
+
+            &:hover {
+                background-color: $color-accent-dark;
+                color: $color-white;
+            }
+        }
+
+        &.active .page-link {
+            background-color: $color-accent;
+            border-color: $color-accent;
+            color: $color-white;
+        }
+
+        &.disabled .page-link {
+            background-color: $color-secondary;
+            border-color: rgba(232, 48, 0, 0.1);
+            color: $color-gray;
+        }
+    }
+}
+
+/* ================================================
+   FORUM
+   ================================================ */
+
+.forum {
+    .list-group-item {
+        background-color: $color-card;
+        border-left: 3px solid transparent;
+        transition: border-color 0.2s;
+
+        &:hover {
+            border-left-color: $color-accent;
+        }
+    }
+
+    .list-group-item i,
+    .card-header i {
+        color: $color-accent-glow;
+    }
+}
+
+/* ================================================
+   OFFERTS
+   ================================================ */
+
+.offerts {
+    .card-body {
+        background-color: $color-card;
+        color: $color-white;
+
+        h4 {
+            color: $color-white;
+            font-weight: bold;
+            font-size: 24px;
+            padding: 10px 20px;
+            margin-top: 30px;
+            background: linear-gradient(
+                90deg,
+                $color-accent-dark 0%,
+                $color-accent 100%
+            );
+            clip-path: polygon(
+                0 0,
+                calc(100% - 12px) 0,
+                100% 50%,
+                calc(100% - 12px) 100%,
+                0 100%
+            );
+        }
+    }
+}
+
+/* ================================================
+   VOTE
+   ================================================ */
+
+.vote {
+    .vote-title {
+        color: $color-white;
+        text-transform: uppercase;
+        font-size: 20px;
+        margin-top: 25px;
+        font-weight: bold;
+    }
+
+    .btn {
+        background: linear-gradient(
+            135deg,
+            $color-accent-dark 0%,
+            $color-accent 100%
+        );
+        padding: 10px 30px;
+        font-size: 16px;
+        text-transform: uppercase;
+        color: $color-white;
+        border-radius: 2px;
+        border: none;
+        margin: 5px 0;
+        text-align: center;
+        font-weight: bold;
+        transition: all 0.3s ease-in-out;
+        clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+
+        &:hover {
+            background: linear-gradient(
+                135deg,
+                $color-accent 0%,
+                $color-accent-2 100%
+            );
+            color: $color-white;
+            transform: scale(1.04);
+            border: none;
+            animation: lava-pulse 1.5s infinite;
+        }
+    }
+
+    .podium {
+        margin: 35px auto;
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: center;
+        align-items: flex-end;
+        align-content: center;
+
+        .player {
+            text-align: center;
+
+            span {
+                color: $color-accent-glow;
+            }
+            i {
+                color: $color-accent-glow;
+            }
+
+            .pseudo {
+                font-size: 18px;
+                margin-bottom: 10px;
+                font-weight: bold;
+            }
+
+            img {
+                height: 190px;
+                width: auto;
+            }
+
+            .step {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 180px;
+                background-color: $color-card;
+                color: $color-white;
+                font-size: 20px;
+                text-transform: uppercase;
+                font-weight: bold;
+                border-top: 3px solid $color-accent;
+
+                i {
+                    font-size: 25px;
+                    margin-right: 8px;
+                }
+            }
+        }
+
+        .first-player {
+            span {
+                color: #ffdb24;
+            }
+            i {
+                color: #ffdb24;
+            }
+
+            img {
+                height: 190px;
+            }
+
+            .step {
+                font-size: 32px;
+                height: 75px;
+                border-top-color: #ffdb24;
+                i {
+                    font-size: 25px;
+                }
+            }
+        }
+
+        .second-player {
+            span {
+                color: #c6d6eb;
+            }
+            i {
+                color: #c6d6eb;
+            }
+
+            img {
+                height: 160px;
+            }
+
+            .step {
+                font-size: 25px;
+                height: 55px;
+                border-top-color: #c6d6eb;
+                i {
+                    font-size: 20px;
+                }
+            }
+        }
+
+        .third-player {
+            span {
+                color: $color-accent-2;
+            }
+            i {
+                color: $color-accent-2;
+            }
+
+            img {
+                height: 140px;
+            }
+
+            .step {
+                font-size: 18px;
+                height: 40px;
+                border-top-color: $color-accent-2;
+                i {
+                    font-size: 18px;
+                }
+            }
+        }
+
+        @media screen and (max-width: 885px) {
+            .player {
+                flex-basis: 100%;
+                margin: 0;
+                margin-bottom: 15px;
+
+                .pseudo {
+                    font-size: 18px;
+                }
+                img {
+                    height: 150px !important;
+                }
+
+                .step {
+                    width: 200px;
+                    padding: 6px 40px;
+                    font-size: 18px;
+                    margin: auto;
+                }
+            }
+
+            .first-player {
+                order: 1;
+            }
+            .second-player {
+                order: 2;
+            }
+            .third-player {
+                order: 3;
+            }
+        }
+    }
+
+    .vote-buttons-group {
+        display: flex;
+        flex-flow: wrap row;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+/* ================================================
+   DROPDOWN
+   ================================================ */
+
+.dropdown-menu {
+    background-color: $color-card;
+    border: 1px solid rgba(232, 48, 0, 0.3);
+    border-radius: 0;
+
+    .dropdown-item {
+        color: $color-white;
+        transition: all 0.2s ease-in-out;
+
+        &:hover,
+        &:focus {
+            background-color: $color-accent-dark;
+            color: $color-white;
+        }
+
+        &.active {
+            background-color: $color-accent;
+            color: $color-white;
+        }
+    }
+
+    .dropdown-divider {
+        border-color: rgba(232, 48, 0, 0.2);
+    }
+}
+
+/* ================================================
+   SPINNER / LOADING
+   ================================================ */
+
+.spinner-border {
+    border-color: $color-accent;
+    border-right-color: transparent;
+}
+
+@import "layout.scss";
+@import "input.scss";
+@import "modal.scss";
+@import "main.scss";
+@import "home.scss";
+@import "faq.scss";
+@import "support.scss";
+@import "news.scss";
+@import "shop.scss";
