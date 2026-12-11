@@ -306,6 +306,7 @@ return [
             'mc-azlink' => 'AzLink',
             'source-query' => 'Source Query',
             'source-rcon' => 'RCON Source',
+            'battleye-rcon' => 'RCON (BattlEye)',
             'steam-azlink' => 'AzLink',
             'bedrock-ping' => 'Ping Bedrock',
             'bedrock-rcon' => 'RCON Bedrock',
@@ -342,6 +343,7 @@ return [
         ],
 
         'edit_profile' => 'Éditer le profil',
+        'unauthorized' => 'Vous ne pouvez pas modifier un utilisateur avec un rôle supérieur.',
 
         'info' => 'Informations de l\'utilisateur',
 
@@ -393,11 +395,18 @@ return [
 
         'updated' => 'Les rôles ont été mis à jour.',
         'unauthorized' => 'Ce rôle est plus élevé que votre propre rôle.',
+        'permissions' => 'Vous pouvez uniquement modifier les permissions que votre rôle actuel possède.',
         'add_admin' => 'Vous ne pouvez pas mettre la permission administrateur à un rôle.',
         'remove_admin' => 'Vous ne pouvez pas retirer la permission admin de votre rôle.',
         'no_admin' => 'Il doit y avoir au moins un autre admin pour retirer votre rôle admin.',
         'delete_default' => 'Ce rôle ne peut pas être supprimé.',
         'delete_own' => 'Vous ne pouvez pas supprimer votre rôle.',
+
+        'group' => [
+            'admin' => 'Administration',
+            'comments' => 'Commentaires',
+            'maintenance' => 'Maintenance',
+        ],
 
         'discord' => [
             'title' => 'Lier les rôles avec Discord',
@@ -426,6 +435,7 @@ return [
         'admin-roles' => 'Voir et gérer les rôles',
         'admin-posts' => 'Voir et gérer les articles',
         'admin-settings' => 'Voir et gérer les paramètres',
+        'admin-servers' => 'Voir et gérer les serveurs',
         'admin-users' => 'Voir et gérer les utilisateurs',
         'admin-users-personal' => 'Voir et gérer les informations personnelles des utilisateurs',
         'admin-themes' => 'Voir et gérer les thèmes',
@@ -533,6 +543,7 @@ return [
     ],
 
     'update' => [
+        'managed_by_deployment' => 'Mettez Azuriom à jour dans le dépôt Git, puis relancez le déploiement dans Coolify.',
         'title' => 'Mise à jour',
 
         'has_update' => 'Mise à jour disponible',
@@ -557,6 +568,9 @@ return [
 
     'logs' => [
         'title' => 'Logs',
+
+        'webhook' => 'URL du webhook Discord',
+        'webhook_info' => 'Un webhook Discord sera envoyé sur cette URL lorsqu\'une entrée est créée. Laisser vide pour désactiver.',
 
         'clear' => 'Supprimer les anciens logs (+15 jours)',
         'cleared' => 'Les anciens logs ont été supprimés.',
@@ -614,6 +628,11 @@ return [
                 'enabled' => 'Activation de l\'authentification à deux facteurs',
                 'disabled' => 'Désactivation de l\'authentification à deux facteurs',
             ],
+        ],
+
+        'bans' => [
+            'created' => 'Bannissement de l\'utilisateur #:user : ":reason"',
+            'deleted' => 'Retrait du bannissement de l\'utilisateur #:user',
         ],
 
         'settings' => [

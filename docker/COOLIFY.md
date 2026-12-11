@@ -65,3 +65,14 @@ de la liste `plugins/plugins.json` entre deux déploiements, la reporter dans Gi
 
 La migration couvre le site Azuriom de `html`. Les applications voisines
 `boutique`, `fastdl` et `loadingscreen` ont leur propre déploiement.
+
+## Mettre Azuriom à jour
+
+L’image Docker désactive l’installation du cœur depuis le panneau Azuriom. Pour
+mettre le cœur à jour, intégrer la version dans le dépôt, vérifier l’image puis
+redéployer la branche de production dans Coolify. Les personnalisations et les
+médias restent gérés respectivement dans Git et dans le volume persistant.
+
+Sur une base existante, vérifier les migrations après le déploiement. La version
+1.2.13 utilise la colonne nullable `roles.icon`. Si sa migration est en attente,
+sauvegarder la base puis appliquer les migrations selon la procédure ci-dessus.

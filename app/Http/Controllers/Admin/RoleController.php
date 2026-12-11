@@ -34,7 +34,7 @@ class RoleController extends Controller
      */
     public function updatePower(Request $request)
     {
-        $this->authorize('admin.admin');
+        abort_if(! $request->user()->isAdmin(), 403);
 
         $this->validate($request, [
             'roles' => ['required', 'array'],
@@ -94,7 +94,7 @@ class RoleController extends Controller
     public function create()
     {
         return view('admin.roles.create', [
-            'permissions' => Permission::permissionsWithName(),
+            'permissions' => Permission::groupedPermissions(),
         ]);
     }
 
@@ -103,9 +103,14 @@ class RoleController extends Controller
      */
     public function store(RoleRequest $request)
     {
+        if ($request->input('is_admin') && ! $request->user()->isAdmin()) {
+            return redirect()->back()
+                ->with('error', trans('admin.roles.add_admin'));
+        }
+
         $role = Role::create($request->validated());
 
-        $role->syncPermissions($request->input('permissions', []));
+        $role->syncPermissions($this->validPermissions($request, $role));
 
         return to_route('admin.roles.index')
             ->with('success', trans('messages.status.success'));
@@ -124,7 +129,7 @@ class RoleController extends Controller
 
         return view('admin.roles.edit', [
             'role' => $role,
-            'permissions' => Permission::permissionsWithName(),
+            'permissions' => Permission::groupedPermissions(),
         ]);
     }
 
@@ -140,18 +145,18 @@ class RoleController extends Controller
         $user = $request->user();
 
         if ($user->isAdmin() && $role->is($user->role) && ! $request->input('is_admin')) {
-            return to_route('admin.roles.index')
+            return redirect()->back()
                 ->with('error', trans('admin.roles.remove_admin'));
         }
 
         if (! $user->isAdmin() && ! $role->is_admin && $request->input('is_admin')) {
-            return to_route('admin.roles.index')
+            return redirect()->back()
                 ->with('error', trans('admin.roles.add_admin'));
         }
 
-        $role->syncPermissions($request->input('permissions', []));
-
-        $role->update($request->validated());
+        // Manually set updated column to trigger event even if no role attribute was changed
+        $role->setUpdatedAt(now())->update($request->validated());
+        $role->syncPermissions($this->validPermissions($request, $role));
 
         return to_route('admin.roles.index')
             ->with('success', trans('messages.status.success'));
@@ -182,5 +187,60 @@ class RoleController extends Controller
 
         return to_route('admin.roles.index')
             ->with('success', trans('messages.status.success'));
+    }
+
+    /**
+     * Duplicate the given role with its permissions.
+     *
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function duplicate(Role $role)
+    {
+        $this->authorize('update', $role);
+
+        // Note: permissions are kept identical to the original role, without
+        // filtering, as the duplicated role keeps the same power as original.
+        $copy = $role->load('permissions')->replicate();
+        $copy->fill(['name' => $this->uniqueDuplicateName($role)])->save();
+
+        $copy->refresh()->syncPermissions($role->rawPermissions()->all());
+
+        return to_route('admin.roles.edit', $copy)
+            ->with('success', trans('messages.status.success'));
+    }
+
+    /**
+     * Filter the given permission names to keep only the one the user can assign.
+     */
+    private function validPermissions(Request $request, Role $target): array
+    {
+        $user = $request->user();
+        $inputPerms = $request->input('permissions', []);
+        $permissions = array_values(array_intersect($inputPerms, Permission::permissions()));
+
+        if ($user->isAdmin()) {
+            return $permissions;
+        }
+
+        // Keep only existing permissions, or permissions the user already has.
+        return array_filter(
+            $permissions,
+            fn (string $p) => $target->hasRawPermission($p) || $user->hasPermission($p),
+        );
+    }
+
+    /**
+     * Find a unique name for the duplicate of the given role.
+     */
+    private function uniqueDuplicateName(Role $role): string
+    {
+        $name = $role->name;
+        $i = 1;
+
+        while (Role::where('name', $name)->exists()) {
+            $name = $role->name.' ('.$i++.')';
+        }
+
+        return $name;
     }
 }

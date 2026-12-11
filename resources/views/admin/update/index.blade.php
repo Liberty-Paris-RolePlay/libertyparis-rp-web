@@ -45,7 +45,9 @@
                     @lang('admin.update.changelog', ['url' => 'https://github.com/Azuriom/Azuriom/releases'])
                 </p>
 
-                @if($isDownloaded)
+                @if(!config('app.web_updates'))
+                    <p>{{ trans('admin.update.managed_by_deployment') }}</p>
+                @elseif($isDownloaded)
                     <p>{{ trans('admin.update.install') }}</p>
 
                     <button type="button" class="btn btn-success" data-update-route="{{ route('admin.update.install') }}">

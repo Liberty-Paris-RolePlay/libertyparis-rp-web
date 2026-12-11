@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 trait Loggable
 {
+    protected ?ActionLog $lastActionLog = null;
+
     protected static function bootLoggable(): void
     {
         $events = static::$logEvents ?? ['created', 'updated', 'deleted'];
@@ -23,6 +25,8 @@ trait Loggable
                 if ($log !== null && $event === 'updated') {
                     $model->createLogEntries($log, $event);
                 }
+
+                $model->lastActionLog = $log;
             });
         }
     }
@@ -48,8 +52,10 @@ trait Loggable
 
     public function createLogEntries(ActionLog $log): void
     {
+        $previous = $this->getPrevious();
+
         foreach ($this->getChanges() as $attribute => $value) {
-            $original = $this->getOriginal($attribute);
+            $original = $previous[$attribute] ?? null;
 
             if ($this->shouldLogAttribute($attribute) && $this->isValidLogType($original) && $this->isValidLogType($value)) {
                 $log->entries()->create([

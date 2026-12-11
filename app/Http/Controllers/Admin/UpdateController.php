@@ -52,6 +52,8 @@ class UpdateController extends Controller
 
     public function download(Request $request)
     {
+        abort_unless(config('app.web_updates'), 403, trans('admin.update.managed_by_deployment'));
+
         $update = $this->updates->getUpdate(true);
 
         if (! $this->updates->hasUpdate()) {
@@ -85,6 +87,8 @@ class UpdateController extends Controller
 
     public function install(Request $request)
     {
+        abort_unless(config('app.web_updates'), 403, trans('admin.update.managed_by_deployment'));
+
         $update = $this->updates->getUpdate(true);
 
         if (! $this->updates->hasUpdate()) {
