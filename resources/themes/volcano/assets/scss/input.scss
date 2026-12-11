@@ -1,0 +1,250 @@
+﻿/* ================================================
+   VOLCANO THEME - Inputs, Buttons, Badges
+   ================================================ */
+
+textarea {
+    background-color: $color-secondary !important;
+    border: 1px solid rgba(232, 48, 0, 0.25) !important;
+    border-left: 3px solid $color-accent !important;
+    border-bottom: 2px solid $color-accent-dark !important;
+    color: $color-white !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    transform: skewX(352deg);
+    transition:
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
+
+    &:focus {
+        background-color: $color-card !important;
+        color: $color-white !important;
+        border-color: $color-accent !important;
+        border-left-color: $color-accent-glow !important;
+        box-shadow: 0 0 0 2px rgba(232, 48, 0, 0.2) !important;
+        outline: 0 !important;
+    }
+
+    &::placeholder {
+        color: $color-gray !important;
+    }
+}
+
+input {
+    background-color: $color-secondary !important;
+    border: 1px solid rgba(232, 48, 0, 0.25) !important;
+    border-left: 3px solid $color-accent !important;
+    border-bottom: 2px solid $color-accent-dark !important;
+    color: $color-white !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    transform: skewX(-4deg);
+    transition:
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
+
+    &:focus {
+        background-color: $color-card !important;
+        color: $color-white !important;
+        border-color: $color-accent !important;
+        border-left-color: $color-accent-glow !important;
+        box-shadow: 0 0 0 2px rgba(232, 48, 0, 0.2) !important;
+        outline: 0 !important;
+    }
+
+    &::placeholder {
+        color: $color-gray !important;
+    }
+}
+
+select {
+    background-color: $color-secondary !important;
+    border: 1px solid rgba(232, 48, 0, 0.4) !important;
+    border-bottom: 2px solid $color-accent-dark !important;
+    color: $color-white !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    cursor: pointer;
+    transition: border-color 0.3s ease-in-out;
+
+    &:focus {
+        background-color: $color-card !important;
+        color: $color-white !important;
+        border-color: $color-accent !important;
+        box-shadow: 0 0 0 2px rgba(232, 48, 0, 0.2) !important;
+        outline: 0 !important;
+    }
+
+    option {
+        background-color: $color-card;
+        color: $color-white;
+    }
+}
+
+/* ---- Custom form-control / form-select ---- */
+.form-control,
+.form-select {
+    background-color: $color-secondary !important;
+    border: 1px solid rgba(232, 48, 0, 0.25) !important;
+    border-left: 3px solid $color-accent !important;
+    border-bottom: 2px solid $color-accent-dark !important;
+    border-radius: 0 !important;
+    color: $color-white !important;
+    transform: skewX(352deg);
+    transition:
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
+
+    &:focus {
+        background-color: $color-card !important;
+        border-color: $color-accent !important;
+        border-left-color: $color-accent-glow !important;
+        box-shadow: 0 0 0 2px rgba(232, 48, 0, 0.2) !important;
+        color: $color-white !important;
+    }
+}
+
+.form-label {
+    color: $color-gray;
+}
+
+.form-check-input {
+    background-color: $color-secondary !important;
+    border-color: $color-accent-dark !important;
+
+    &:checked {
+        background-color: $color-accent !important;
+        border-color: $color-accent !important;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 2px rgba(232, 48, 0, 0.25) !important;
+    }
+}
+
+/* ================================================
+   BUTTONS
+   ================================================ */
+
+.btn {
+    border-radius: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-primary,
+.btn-success,
+.btn-secondary,
+.btn-warning,
+.btn-info {
+    background: linear-gradient(
+        135deg,
+        $color-accent-dark 0%,
+        $color-accent 100%
+    );
+    font-weight: bold;
+    color: $color-white !important;
+    transition: all 0.3s ease-in-out;
+    border: none;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+
+    &:hover,
+    &:focus {
+        background: linear-gradient(
+            135deg,
+            $color-accent 0%,
+            $color-accent-2 100%
+        );
+        color: $color-white !important;
+        border: none;
+        box-shadow: 0 0 14px rgba(232, 48, 0, 0.5);
+    }
+
+    &:active {
+        background: linear-gradient(
+            135deg,
+            $color-accent-2 0%,
+            $color-accent 100%
+        ) !important;
+        box-shadow: 0 0 8px rgba(232, 48, 0, 0.7) !important;
+    }
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #8c0000 0%, #ff3d3d 100%);
+    color: $color-white !important;
+    border: none;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+
+    &:hover,
+    &:focus {
+        background: linear-gradient(135deg, #ff3d3d 0%, #ff6b6b 100%);
+        color: $color-white !important;
+        box-shadow: 0 0 12px rgba(255, 61, 61, 0.5);
+    }
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+    border: 1px solid $color-accent;
+    color: $color-accent-glow;
+    background-color: transparent;
+    border-radius: 0;
+
+    &:hover {
+        background: linear-gradient(135deg, $color-accent-dark, $color-accent);
+        color: $color-white;
+        border-color: $color-accent;
+    }
+}
+
+.btn-light,
+.btn-dark {
+    background-color: $color-card;
+    color: $color-white;
+    border: 1px solid rgba(232, 48, 0, 0.3);
+    border-radius: 0;
+
+    &:hover {
+        background-color: $color-accent-dark;
+        color: $color-white;
+        border-color: $color-accent;
+    }
+}
+
+/* ================================================
+   BADGES
+   ================================================ */
+
+.badge {
+    border-radius: 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+}
+
+.badge-primary,
+.badge-success,
+.badge-secondary,
+.badge-warning,
+.badge-info,
+.bg-primary,
+.bg-success,
+.bg-secondary,
+.bg-info,
+.bg-warning {
+    background: linear-gradient(
+        135deg,
+        $color-accent-dark,
+        $color-accent
+    ) !important;
+    color: $color-white !important;
+}
+
+.badge-danger,
+.bg-danger {
+    background: linear-gradient(135deg, #8c0000, #ff3d3d) !important;
+    color: $color-white !important;
+}

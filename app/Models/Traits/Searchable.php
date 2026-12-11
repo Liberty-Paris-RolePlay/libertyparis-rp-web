@@ -29,24 +29,22 @@ trait Searchable
 
     protected function runSearch(Builder $query, string $search, array $columns): void
     {
-        $relations = [];
+        $models = [];
 
         foreach ($columns as $column) {
-            if (! Str::contains($column, '.')) {
+            if (Str::contains($column, '.')) {
+                [$model, $column] = explode('.', $column);
+
+                $models[$model] = [...$models[$model] ?? [], $column];
+            } else {
                 $query->orWhereLike($column, "%{$search}%");
-
-                continue;
             }
-
-            // Split on the first dot only, so nested paths such as `user.resources.name`
-            // are forwarded intact to the related model's own search scope
-            [$relation, $relationColumn] = explode('.', $column, 2);
-
-            $relations[$relation][] = $relationColumn;
         }
 
-        foreach ($relations as $relation => $relColumns) {
-            $query->orWhereRelation($relation, fn (Builder $q) => $q->search($search, $relColumns));
+        foreach ($models as $model => $column) {
+            $query->orWhereRelation($model, function (Builder $query) use ($column, $search) {
+                $query->search($search, $column);
+            });
         }
 
         if (is_numeric($search) || $this->getKeyType() !== 'int') {

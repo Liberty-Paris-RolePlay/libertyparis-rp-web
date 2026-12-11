@@ -1,0 +1,16 @@
+{
+    "id": "cps",
+    "name": "CPS",
+    "description": "CPS plugin",
+    "version": "1.0.6",
+    "url": "https:\/\/azuriom.com\/resources\/57",
+    "azuriom_api": "1.0.0",
+    "authors": [
+        "Tronai"
+    ],
+    "providers": [
+        "\\Azuriom\\Plugin\\cps\\Providers\\CPSServiceProvider",
+        "\\Azuriom\\Plugin\\cps\\Providers\\RouteServiceProvider"
+    ],
+    "apiId": 57
+}

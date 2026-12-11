@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'news_title'         => 'Actualites',
+    'presentation_title' => 'A propos',
+    'footer_links_title' => 'Liens',
+    'socials_title'      => 'Suivez-nous',
+    'posts_empty'        => 'Pas encore de news. Revenez bientôt !',
+    'online_player'      => 'Joueur en ligne',
+    'online_players'     => 'Joueurs en ligne',
+    'unique_players'     => 'Joueurs inscrits',
+    'record_players'     => 'Record de joueurs',
+
+    'config' => [
+        'subtitle'              => 'Sous-titre de la page d\'accueil',
+        'server_ip'             => 'IP de votre serveur',
+        'footer_description'    => 'Description du footer',
+        'footer_links'          => 'Liens du footer',
+        'use_stats'             => 'Afficher les statistiques du serveur',
+        'stats_unique_players'  => 'Nombre de joueurs inscrits',
+        'stats_record_players'  => 'Record de joueurs',
+        'use_presentation'      => 'Afficher la section presentation',
+        'home_description'      => 'Texte de presentation',
+        'trailler_yt_link'      => 'Lien trailer YouTube',
+        'use_news'              => 'Afficher la section actualites',
+        'features_title'        => 'Titre de la section features',
+        'features_1_icon'       => 'Feature 1 icone (nom bootstrap-icons)',
+        'features_1_title'      => 'Feature 1 titre',
+        'features_1_text'       => 'Feature 1 texte',
+        'features_2_icon'       => 'Feature 2 icone',
+        'features_2_title'      => 'Feature 2 titre',
+        'features_2_text'       => 'Feature 2 texte',
+        'features_3_icon'       => 'Feature 3 icone',
+        'features_3_title'      => 'Feature 3 titre',
+        'features_3_text'       => 'Feature 3 texte',
+        'use_features'          => 'Afficher la section features',
+    ],
+
+    'social' => [
+        'twitter'   => 'Twitter',
+        'youtube'   => 'YouTube',
+        'discord'   => 'Discord',
+        'steam'     => 'Steam',
+        'teamspeak' => 'TeamSpeak',
+        'instagram' => 'Instagram',
+    ],
+];

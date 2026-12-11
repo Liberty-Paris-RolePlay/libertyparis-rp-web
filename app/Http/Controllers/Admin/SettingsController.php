@@ -39,13 +39,6 @@ class SettingsController extends Controller
         'argon2id' => 'Argon2id',
     ];
 
-    private array $captchaProviders = [
-        'hcaptcha' => 'hCaptcha',
-        'turnstile' => 'Cloudflare Turnstile',
-        'recaptcha' => 'Google reCAPTCHA',
-        'ddos_guard' => 'DDoS-Guard dCAPTCHA',
-    ];
-
     /**
      * The application instance.
      */
@@ -104,7 +97,7 @@ class SettingsController extends Controller
             ...$this->validate($request, [
                 'name' => ['required', 'string', 'max:50'],
                 'description' => ['nullable', 'string', 'max:255'],
-                'url' => ['required', 'url:http,https'],
+                'url' => ['required', 'url'],
                 'timezone' => ['required', 'timezone'],
                 'copyright' => ['nullable', 'string', 'max:150'],
                 'keywords' => ['nullable', 'string', 'max:255'],
@@ -114,7 +107,7 @@ class SettingsController extends Controller
                 'background' => ['nullable', 'exists:images,file'],
                 'money' => ['required', 'string', 'max:15'],
                 'site-key' => ['nullable', 'string', 'size:50'],
-                'posts_webhook' => ['nullable', 'url:http,https'],
+                'posts_webhook' => ['nullable', 'url'],
             ]),
             'users.money_transfer' => $request->filled('user_money_transfer'),
             'url' => rtrim($request->input('url'), '/'), // Remove trailing end slash
@@ -146,7 +139,7 @@ class SettingsController extends Controller
         $hash = array_keys($this->hashAlgorithms);
 
         $this->validate($request, [
-            'captcha' => ['nullable', Rule::in(array_keys($this->captchaProviders))],
+            'captcha' => ['nullable', 'in:recaptcha,hcaptcha,turnstile'],
             'site_key' => ['required_with:captcha', 'max:50'],
             'secret_key' => ['required_with:captcha', 'max:50'],
             'hash' => [
@@ -289,7 +282,7 @@ class SettingsController extends Controller
 
     public function auth(Request $request)
     {
-        return view('admin.settings.authentication', [
+        return view('admin.settings.authentification', [
             'conditions' => setting('conditions'),
             'userNameChange' => setting('user.change_name'),
             'userUploadAvatar' => setting('user.upload_avatar', false),
@@ -299,7 +292,6 @@ class SettingsController extends Controller
             'hashAlgorithms' => $this->hashAlgorithms,
             'currentHash' => config('hashing.driver'),
             'captchaType' => old('captcha', setting('captcha.type')),
-            'captchaProviders' => $this->captchaProviders,
             'loginCaptcha' => old('captcha', setting('captcha.login')),
             'force2fa' => setting('admin.force_2fa'),
             'canForce2fa' => $request->user()->hasTwoFactorAuth(),

@@ -5,6 +5,7 @@ namespace Azuriom\Http\Controllers\Admin;
 use Azuriom\Http\Controllers\Controller;
 use Azuriom\Http\Requests\PostRequest;
 use Azuriom\Models\Post;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -34,7 +35,7 @@ class PostController extends Controller
      */
     public function store(PostRequest $request)
     {
-        $post = Post::create($request->validated());
+        $post = Post::create(Arr::except($request->validated(), 'image'));
 
         if ($request->hasFile('image')) {
             $post->storeImage($request->file('image'), true);
@@ -67,7 +68,7 @@ class PostController extends Controller
             $post->storeImage($request->file('image'));
         }
 
-        $post->update($request->validated());
+        $post->update(Arr::except($request->validated(), 'image'));
 
         return to_route('admin.posts.index')
             ->with('success', trans('messages.status.success'));

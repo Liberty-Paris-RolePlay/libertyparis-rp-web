@@ -37,12 +37,12 @@ class PluginDownloadCommand extends Command
             $this->error('There is no plugin with id "'.$extensionId
                 .'", it is already downloaded or does not support this installation.');
 
-            return self::FAILURE;
+            return 1;
         }
 
         $plugins->install($plugin['id'], $this->argument('version'));
         $this->info('Plugin '.$extensionId.' downloaded.');
 
-        return self::SUCCESS;
+        return 0;
     }
 }

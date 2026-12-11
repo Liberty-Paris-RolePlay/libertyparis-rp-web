@@ -1,0 +1,13 @@
+{
+    "id": "guide",
+    "name": "Guide",
+    "description": "Modern light theme with configurable color for Azuriom.",
+    "version": "3.1.0",
+    "url": "https:\/\/market.azuriom.com\/resources\/43",
+    "authors": [
+        "MrMicky",
+        "Rqmain"
+    ],
+    "azuriom_api": "1.1.0",
+    "apiId": 43
+}

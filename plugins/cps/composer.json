@@ -1,0 +1,14 @@
+{
+    "name": "azuriom/cps",
+    "type": "azuriom-plugin",
+    "description": "CPS plugin for Azuriom",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Azuriom\\Plugin\\cps\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    }
+}

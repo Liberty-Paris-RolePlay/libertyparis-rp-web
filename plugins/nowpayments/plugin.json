@@ -1,0 +1,18 @@
+{
+    "id": "nowpayments",
+    "name": "NowPayments",
+    "description": "Start accepting crypto payments NOW",
+    "version": "1.0.0",
+    "url": "https:\/\/github.com\/Javdu10\/Plugin-NowPayments",
+    "authors": [
+        "Javdu10"
+    ],
+    "azuriom_api": "1.0.0",
+    "providers": [
+        "\\Azuriom\\Plugin\\NowPayments\\Providers\\NowPaymentsServiceProvider"
+    ],
+    "dependencies": {
+        "shop": "^1.0.0"
+    },
+    "apiId": 86
+}

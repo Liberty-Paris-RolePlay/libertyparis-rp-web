@@ -22,12 +22,12 @@ class UserRequest extends FormRequest
             'name' => [
                 'required', 'string', 'max:25', new Username(), Rule::unique('users')->ignore($user, 'name'),
             ],
-            'email' => $user === null || $this->user()->can('admin.users.personal')
-                ? ['sometimes', 'nullable', 'email', 'max:50', Rule::unique('users')->ignore($user, 'email')]
-                : ['missing'],
+            'email' => [
+                'sometimes', 'nullable', 'email', 'max:50', Rule::unique('users')->ignore($user, 'email'),
+            ],
             'password' => [Rule::requiredIf($user === null), 'nullable', Password::default()],
             'money' => ['filled', 'numeric', 'min:0'],
-            'role' => ['required', 'exclude', 'integer', 'exists:roles,id'],
+            'role' => ['required', 'integer', 'exists:roles,id'],
         ];
     }
 

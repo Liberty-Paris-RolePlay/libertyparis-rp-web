@@ -1,0 +1,13 @@
+{
+    "id": "volcano",
+    "name": "Volcano",
+    "description": "Theme for Azuriom By Captain34 & Sloyni",
+    "version": "2.0.6",
+    "url": "",
+    "authors": [
+        "Captain34",
+        "Sloyni"
+    ],
+    "apiId": 32,
+    "azuriom_api": "1.0.0"
+}

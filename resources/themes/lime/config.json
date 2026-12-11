@@ -1,0 +1,18 @@
+{
+    "subtitle": null,
+    "footer_description": "///",
+    "footer_links": [
+        {
+            "name": "Link 1",
+            "value": "https://azuriom.com"
+        },
+        {
+            "name": "Link 2",
+            "value": "https://azuriom.com"
+        },
+        {
+            "name": "Link 3",
+            "value": "https://azuriom.com"
+        }
+    ]
+}

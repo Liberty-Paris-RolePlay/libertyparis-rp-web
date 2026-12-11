@@ -1,0 +1,59 @@
+/* ================================================
+   VOLCANO THEME - FAQ
+   ================================================ */
+
+.faqs {
+    .faq {
+        background-color: transparent;
+        margin-top: 8px;
+
+        .card-header {
+            background-color: $color-card;
+            color: $color-white;
+            border: none;
+            border-left: 3px solid $color-accent-dark;
+            transition: border-left-color 0.2s ease-in-out;
+
+            &:hover {
+                border-left-color: $color-accent;
+            }
+
+            a {
+                font-weight: bold;
+                color: $color-white;
+                font-size: 17px;
+                display: block;
+                width: 100%;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+
+                &:after {
+                    content: "\F282";
+                    font-family: "bootstrap-icons";
+                    float: right;
+                    color: $color-accent-glow;
+                    transition: transform 0.3s ease-in-out;
+                }
+
+                &[aria-expanded="true"]:after {
+                    transform: rotate(180deg);
+                    color: $color-accent-2;
+                }
+            }
+        }
+
+        .collapse,
+        .collapsing {
+            background-color: $color-secondary !important;
+            border: none;
+            border-left: 3px solid $color-accent-dark;
+
+            .card-body {
+                background-color: $color-secondary !important;
+                color: $color-gray;
+                line-height: 1.7;
+                font-size: 15px;
+            }
+        }
+    }
+}

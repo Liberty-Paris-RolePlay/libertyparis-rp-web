@@ -24,12 +24,10 @@ class PluginCacheCommand extends Command
     /**
      * Execute the console command.
      */
-    public function handle(PluginManager $plugins): int
+    public function handle(PluginManager $plugins)
     {
         $plugins->cachePlugins();
 
         $this->info('Cached plugins files generated successfully.');
-
-        return self::SUCCESS;
     }
 }

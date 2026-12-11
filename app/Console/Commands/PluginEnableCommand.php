@@ -31,11 +31,11 @@ class PluginEnableCommand extends Command
         if (! $plugins->enable($id)) {
             $this->error('Unable to enable plugin with id '.$id);
 
-            return self::FAILURE;
+            return 1;
         }
 
         $this->info('Plugin "'.$id.'" enabled.');
 
-        return self::SUCCESS;
+        return 0;
     }
 }

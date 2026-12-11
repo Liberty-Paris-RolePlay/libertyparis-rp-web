@@ -1,0 +1,31 @@
+{
+    "subtitle": "Serveur PvP-Faction Farm2Win",
+    "footer_description": "Parturient montes nascetur ridiculus mus mauris vitae ultricies. A lacus vestibulum sed arcu non. Facilisi etiam dignissim diam quis.",
+    "footer_links": [
+        {
+            "name": "test",
+            "value": "https://azuriom.com/"
+        },
+        {
+            "name": "test2",
+            "value": "https://azuriom.com/"
+        }
+    ],
+    "use_stats": "on",
+    "stats_unique_players": "5000",
+    "stats_record_players": "1200",
+    "use_presentation": "on",
+    "home_description": "Bienvenue sur notre serveur",
+    "trailler_yt_link": "https://www.youtube.com/watch?v=bkWHyz1MmaQ",
+    "use_features": "on",
+    "features_title": "TestTestTestTestTest",
+    "features_1_icon": "house",
+    "features_1_title": "Test",
+    "features_1_text": "Test",
+    "features_2_icon": "fire",
+    "features_2_title": "Test",
+    "features_2_text": "Test",
+    "features_3_icon": "shopping-cart",
+    "features_3_title": "Test",
+    "features_3_text": "Test"
+}

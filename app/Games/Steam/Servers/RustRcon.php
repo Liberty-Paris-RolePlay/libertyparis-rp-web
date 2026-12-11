@@ -32,7 +32,10 @@ class RustRcon extends Query
 
     public function verifyLink(): bool
     {
-        $this->connectWebRcon()->getServerInfo();
+        $this->sendCommands(['status'], new User([
+            'name' => 'Test',
+            'game_id' => 'O',
+        ]));
 
         return true;
     }
@@ -62,6 +65,6 @@ class RustRcon extends Query
         $port = $this->server->data['rcon-port'] ?? ($this->server->port ?? self::DEFAULT_RCON_PORT);
         $password = decrypt($this->server->data['rcon-password'], false);
 
-        return new RconClient($address, $port, $password, self::COMMANDS_TIMEOUT);
+        return new RconClient($address, $port, $password);
     }
 }

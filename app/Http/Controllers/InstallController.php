@@ -52,7 +52,7 @@ class InstallController extends Controller
 
     // TODO dynamic games
     protected array $steamGames = [
-        '7dtd', 'gmod', 'ark', 'rust', 'dayz', 'fivem', 'csgo', 'tf2', 'unturned', 'project-zomboid',
+        '7dtd', 'gmod', 'ark', 'rust', 'fivem', 'csgo', 'tf2', 'unturned',
     ];
 
     protected array $games = [
@@ -88,10 +88,6 @@ class InstallController extends Controller
             'name' => 'Rust',
             'logo' => 'assets/img/games/rust.svg',
         ],
-        'dayz' => [
-            'name' => 'DayZ',
-            'logo' => 'assets/img/games/dayz.svg',
-        ],
         'fivem' => [
             'name' => 'FiveM',
             'logo' => 'assets/img/games/fivem.svg',
@@ -99,10 +95,6 @@ class InstallController extends Controller
         'unturned' => [
             'name' => 'Unturned',
             'logo' => 'assets/img/games/unturned.svg',
-        ],
-        'project-zomboid' => [
-            'name' => 'Project Zomboid',
-            'logo' => 'assets/img/games/project-zomboid.svg',
         ],
         '7dtd' => [
             'name' => '7 Days to Die',
@@ -304,12 +296,20 @@ class InstallController extends Controller
     protected function setupSteamGame(Request $request, string $game)
     {
         $this->validate($request, [
-            'key' => ['required'],
-            'url' => ['required', 'url', 'starts_with:https://steamcommunity.com/'],
+            'key' => 'required',
+            'url' => 'required',
             'locale' => [Rule::in(static::getAvailableLocaleCodes())],
         ]);
 
-        $gameId = $this->steamIdFromUrl($request->input('url'));
+        $profile = Http::get($request->input('url').'?xml=1')->body();
+
+        if (! Str::contains($profile, '<steamID64>')) {
+            throw ValidationException::withMessages(['url' => 'Invalid Steam profile URL.']);
+        }
+
+        preg_match('/<steamID64>(\d{17})<\/steamID64>/', $profile, $matches);
+
+        $gameId = $matches[1];
         $steamKey = $request->input('key');
 
         try {
@@ -471,7 +471,7 @@ class InstallController extends Controller
         abort_if($name === null, 400, 'Expected valid name for game '.$game);
 
         $roleId = Role::admin()->orderByDesc('power')->value('id');
-        $user = User::forceCreate([
+        $user = User::create([
             'name' => $name,
             'email' => $request->input('email'),
             'password' => $request->input('password') ?? Str::random(32),
@@ -502,22 +502,6 @@ class InstallController extends Controller
         ]);
 
         return view('install.success');
-    }
-
-    private function steamIdFromUrl(string $profileUrl): string
-    {
-        $host = strtolower(rtrim(parse_url($profileUrl, PHP_URL_HOST), '.'));
-        $path = rtrim(parse_url($profileUrl, PHP_URL_PATH) ?? '', '/');
-
-        $profile = Http::get("https://{$host}{$path}?xml=1")->body();
-
-        if (! Str::contains($profile, '<steamID64>')) {
-            throw ValidationException::withMessages(['url' => 'Invalid Steam profile URL.']);
-        }
-
-        preg_match('/<steamID64>(\d{17})<\/steamID64>/', $profile, $matches);
-
-        return $matches[1];
     }
 
     public static function getRequirements(): array

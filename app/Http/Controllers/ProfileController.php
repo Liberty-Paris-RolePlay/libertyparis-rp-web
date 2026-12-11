@@ -15,7 +15,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -111,7 +110,10 @@ class ProfileController extends Controller
         $password = $request->input('password');
         $user = $request->user();
 
-        $user->update(['password' => $password]);
+        $user->update([
+            'password' => $password,
+            'access_token' => null,
+        ]);
 
         Auth::logoutOtherDevices($password);
         event(new PasswordReset($user));
@@ -164,7 +166,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Show the form to enable two-factor authentication.
+     * Show the form to enable two-factor authentification.
      *
      * @throws \PragmaRX\Google2FA\Exceptions\Google2FAException
      */
@@ -202,7 +204,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Enable two-factor authentication for this user.
+     * Enable two-factor authentification for this user.
      *
      * @throws \Illuminate\Validation\ValidationException
      * @throws \PragmaRX\Google2FA\Exceptions\Google2FAException
@@ -235,7 +237,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Disable two-factor authentication for this user.
+     * Disable two-factor authentification for this user.
      */
     public function disable2fa(Request $request)
     {
@@ -378,20 +380,14 @@ class ProfileController extends Controller
             ]);
         }
 
-        DB::transaction(function () use ($user, $receiver, $money) {
-            $user = $user->newQuery()
-                ->lockForUpdate()
-                ->findOrFail($user->getKey());
+        if ($user->money < $money) {
+            throw ValidationException::withMessages([
+                'money' => trans('messages.profile.money_transfer.balance'),
+            ]);
+        }
 
-            if ($user->money < $money) {
-                throw ValidationException::withMessages([
-                    'money' => trans('messages.profile.money_transfer.balance'),
-                ]);
-            }
-
-            $user->removeMoney($money);
-            $receiver->addMoney($money);
-        });
+        $user->removeMoney($money);
+        $receiver->addMoney($money);
 
         ActionLog::log('users.transfer', $receiver, ['money' => $money]);
 
