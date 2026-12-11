@@ -1,11 +1,11 @@
-FROM node:22-bookworm-slim AS assets
+FROM node:24-bookworm-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
-COPY webpack.mix.js ./
+COPY vite.config.js ./
 COPY resources/js resources/js
 COPY resources/sass resources/sass
-RUN npm run prod
+RUN npm run build
 
 FROM composer:2 AS composer
 
@@ -19,7 +19,8 @@ RUN apt-get update \
 RUN mkdir -p /var/www/azuriom && chown www-data:www-data /var/www/azuriom
 WORKDIR /var/www/azuriom
 COPY --chown=www-data:www-data . .
-COPY --from=assets /app/public/assets/ /var/www/azuriom/public/assets/
+COPY --from=assets --chown=www-data:www-data /app/public/assets/ /var/www/azuriom/public/assets/
+COPY --from=assets --chown=www-data:www-data /app/public/build/ /var/www/azuriom/public/build/
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/azuriom-entrypoint
@@ -29,6 +30,7 @@ RUN COMPOSER_HOME=/tmp/composer composer install --no-dev --no-interaction --pre
     && ln -s ../storage/app/public public/storage
 USER root
 
+ENV AZURIOM_WEB_UPDATES=false
 EXPOSE 80
 ENTRYPOINT ["azuriom-entrypoint"]
 CMD ["apache2-foreground"]

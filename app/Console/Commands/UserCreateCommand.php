@@ -31,8 +31,7 @@ class UserCreateCommand extends Command
      */
     public function handle()
     {
-        $user = User::create([
-            'role_id' => Role::defaultRoleId(),
+        $user = User::forceCreate([
             'name' => $this->option('name') ?? $this->ask('The username of the user'),
             'email' => $this->option('email') ?? $this->ask('The Email address of the user'),
             'password' => $this->option('password') ?? $this->secret('The password of the user'),

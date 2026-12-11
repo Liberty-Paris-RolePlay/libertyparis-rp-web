@@ -306,6 +306,7 @@ return [
             'mc-azlink' => 'AzLink',
             'source-query' => 'Source Query',
             'source-rcon' => 'Source RCON',
+            'battleye-rcon' => 'RCON (BattlEye)',
             'steam-azlink' => 'AzLink',
             'bedrock-ping' => 'Bedrock Ping',
             'bedrock-rcon' => 'Bedrock RCON',
@@ -342,6 +343,7 @@ return [
         ],
 
         'edit_profile' => 'Edit profile',
+        'unauthorized' => 'You cannot edit a user whose role is higher than yours.',
 
         'info' => 'User information',
 
@@ -393,11 +395,18 @@ return [
 
         'updated' => 'The roles have been updated.',
         'unauthorized' => 'This role is higher than your own role.',
+        'permissions' => 'You can only edit the permissions your current role have.',
         'add_admin' => 'You can\'t add the admin permission to a role.',
         'remove_admin' => 'You can\'t remove the admin permission of your role.',
         'no_admin' => 'There must be at least one other admin user to remove your admin role.',
         'delete_default' => 'This role cannot be deleted.',
         'delete_own' => 'You cannot delete your role.',
+
+        'group' => [
+            'admin' => 'Administration',
+            'comments' => 'Comments',
+            'maintenance' => 'Maintenance',
+        ],
 
         'discord' => [
             'title' => 'Link Discord roles',
@@ -426,6 +435,7 @@ return [
         'admin-posts' => 'View and manage posts',
         'admin-roles' => 'View and manage roles',
         'admin-settings' => 'View and manage settings',
+        'admin-servers' => 'View and manage servers',
         'admin-users' => 'View and manage users',
         'admin-users-personal' => 'View and manage personal user information',
         'admin-themes' => 'View and manage themes',
@@ -533,6 +543,7 @@ return [
     ],
 
     'update' => [
+        'managed_by_deployment' => 'Update Azuriom through the Git repository and redeploy from Coolify.',
         'title' => 'Update',
 
         'has_update' => 'Update available',
@@ -557,6 +568,9 @@ return [
 
     'logs' => [
         'title' => 'Logs',
+
+        'webhook' => 'Discord Webhook URL',
+        'webhook_info' => 'A Discord webhook will be sent to this URL when a log entry is created. Leave empty to disable.',
 
         'clear' => 'Clear old logs (15d+)',
         'cleared' => 'The old logs has been deleted.',
@@ -603,7 +617,7 @@ return [
         'users' => [
             'updated' => 'Updated user #:id',
             'deleted' => 'Deleted user #:id',
-            'transfer' => 'Send money :money to user #:id',
+            'transfer' => 'Sent money :money to user #:id',
 
             'login' => 'Successful login from :ip (2FA: :2fa)',
             'api' => [
@@ -614,6 +628,11 @@ return [
                 'enabled' => 'Enabled two-factor authentication',
                 'disabled' => 'Disabled two-factor authentication',
             ],
+        ],
+
+        'bans' => [
+            'created' => 'Banned user #:user: ":reason"',
+            'deleted' => 'Removed ban from user #:user',
         ],
 
         'settings' => [

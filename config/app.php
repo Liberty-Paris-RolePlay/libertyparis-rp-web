@@ -5,6 +5,8 @@ use Illuminate\Support\ServiceProvider;
 
 return [
 
+    'web_updates' => (bool) env('AZURIOM_WEB_UPDATES', true),
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
