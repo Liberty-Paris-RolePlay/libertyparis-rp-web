@@ -1,26 +1,34 @@
-FROM php:8.3-fpm-alpine
+FROM node:22-bookworm-slim AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY webpack.mix.js ./
+COPY resources/js resources/js
+COPY resources/sass resources/sass
+RUN npm run prod
 
-RUN apk add --no-cache \
-    git \
-    curl \
-    zip \
-    unzip \
-    libzip-dev \
-    postgresql-dev \
-    openssl \
-    && docker-php-ext-install pdo pdo_pgsql bcmath zip
+FROM composer:2 AS composer
 
-COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
+FROM php:8.3-apache-bookworm
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq-dev libzip-dev unzip \
+    && docker-php-ext-install -j"$(nproc)" bcmath opcache pdo_mysql pdo_pgsql zip \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
 
+RUN mkdir -p /var/www/azuriom && chown www-data:www-data /var/www/azuriom
 WORKDIR /var/www/azuriom
-
-COPY --chown=www-data:www-data . /var/www/azuriom/
+COPY --chown=www-data:www-data . .
+COPY --from=assets /app/public/assets/ /var/www/azuriom/public/assets/
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/azuriom-entrypoint
 
 USER www-data
+RUN COMPOSER_HOME=/tmp/composer composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
+    && ln -s ../storage/app/public public/storage
+USER root
 
-EXPOSE 9000
-
-ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-
-CMD ["php-fpm"]
+EXPOSE 80
+ENTRYPOINT ["azuriom-entrypoint"]
+CMD ["apache2-foreground"]
