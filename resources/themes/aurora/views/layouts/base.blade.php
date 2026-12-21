@@ -56,14 +56,14 @@
     <link href="{{ theme_asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
-    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=4') }}">
-    <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css?v=2') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=5') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css?v=3') }}">
     @if($seasonal)
         <script defer src="{{ asset('libertyparis/seasons/theme.js?v=3') }}"></script>
     @endif
 </head>
 
-<body class="d-flex flex-column" style="min-height: 100vh; min-height: 100dvh" data-bs-theme="{{ dark_theme(true) ? 'dark' : 'light' }}">
+<body class="d-flex flex-column" style="min-height: 100vh; min-height: 100dvh" data-bs-theme="dark">
 <div id="app">
     @yield('app')
 </div>

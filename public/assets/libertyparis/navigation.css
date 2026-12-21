@@ -10,12 +10,6 @@
     justify-content: center;
 }
 
-/* Le cyan de la bannière manque de contraste sur une barre claire. */
-body[data-bs-theme="light"] .lp-main-nav {
-    --bs-primary: #006172;
-    --bs-primary-rgb: 0, 97, 114;
-}
-
 .lp-main-nav .navbar-socials {
     justify-content: center;
 }

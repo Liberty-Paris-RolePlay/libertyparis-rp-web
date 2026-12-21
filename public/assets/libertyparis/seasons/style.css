@@ -3,19 +3,16 @@ html[data-lp-season="christmas"] {
     --lp-rgb: 255, 216, 139;
     --lp-night: #102e33;
     --lp-haze: #06726860;
-    --lp-deep: 125, 73, 0;
 }
 html[data-lp-season="halloween"] {
     --lp-rgb: 255, 165, 88;
     --lp-night: #25172f;
     --lp-haze: #8442bd66;
-    --lp-deep: 153, 61, 4;
 }
 html[data-lp-season="spring"] {
     --lp-rgb: 255, 176, 210;
     --lp-night: #352136;
     --lp-haze: #d3619166;
-    --lp-deep: 149, 37, 85;
 }
 html[data-lp-season],
 html[data-lp-season] > body[data-bs-theme] {
@@ -33,19 +30,9 @@ html[data-lp-season] > body[data-bs-theme] {
     --bs-link-color-rgb: var(--lp-rgb);
     --bs-link-hover-color-rgb: 255, 255, 255;
 }
-[data-lp-season] body:not([data-bs-theme="dark"]) #app > .content {
-    --bs-link-color-rgb: var(--lp-deep);
-}
 [data-lp-season] :is(.header, .footer) .bg-dark-subtle,
 [data-lp-season] .lp-header nav.navbar {
     background: var(--lp-night) !important;
-}
-/* Aurora : la bannière et le pied de page conservent leur palette de nuit. */
-[data-lp-season] body[data-bs-theme="light"] .header .lp-main-nav {
-    background: #f0f2f3 !important;
-    background: color-mix(in srgb, var(--lp-night) 7%, white) !important;
-    --bs-primary: rgb(var(--lp-deep));
-    --bs-primary-rgb: var(--lp-deep);
 }
 [data-lp-season] :is(.header, .lp-header) nav.navbar {
     box-shadow: inset 0 -1px rgba(var(--lp-rgb), .32);
