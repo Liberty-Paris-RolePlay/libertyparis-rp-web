@@ -13,20 +13,36 @@ document.querySelectorAll('.lp-dashboard').forEach(root => {
 
     function draw() {
         const { points, end } = history;
-        const start = end - days * 86400;
-        const data = points.filter(([x]) => x >= start).map(([x, y]) => ({ x, y }));
+        const cutoff = end - days * 86400;
+        const data = points.filter(([x]) => x >= cutoff && x <= end).map(([x, y]) => ({ x, y }));
         const canvas = find('canvas');
         chart?.destroy();
         chart = null;
         canvas.hidden = !data.length;
         find('.lp-plot p').hidden = !!data.length;
+        const range = find('[data-range]');
+        range.textContent = '';
+        const shortGap = 25 * 60;
+        const maxGap = 65 * 60;
+        find('[data-gaps]').hidden = !data.some((point, index) => {
+            const gap = index && point.x - data[index - 1].x;
+            return gap > shortGap && gap <= maxGap;
+        });
         if (!data.length) return;
+
+        // Frame the actual samples, including when collection only just started.
+        const first = data[0].x;
+        const last = data[data.length - 1].x;
+        const start = first === last ? first - 900 : first;
+        const stop = first === last ? last + 900 : last;
+        const span = stop - start;
+        range.textContent = tooltip.formatRange(first * 1000, last * 1000);
 
         const styles = getComputedStyle(root);
         const dark = root.closest('[data-bs-theme="dark"]');
         const accent = styles.getPropertyValue(dark ? '--bs-primary' : '--bs-primary-text-emphasis').trim();
         const tickColor = styles.color;
-        const labels = dateFormat(days === 1 ? time : date);
+        const labels = span <= 86400 ? dateFormat(time) : span < 4 * 86400 ? tooltip : dateFormat(date);
         const gridColor = styles.getPropertyValue('--bs-border-color');
         const fill = canvas.getContext('2d').createLinearGradient(0, 0, 0, canvas.parentElement.clientHeight);
         fill.addColorStop(0, 'rgba(' + styles.getPropertyValue('--bs-primary-rgb') + ', .32)');
@@ -38,7 +54,10 @@ document.querySelectorAll('.lp-dashboard').forEach(root => {
                 label: canvas.getAttribute('aria-label'), data,
                 borderColor: accent, backgroundColor: fill, fill: true, borderWidth: 2,
                 pointRadius: data.length < 5 ? 3 : 1, pointHoverRadius: 4,
-                spanGaps: 1500
+                spanGaps: maxGap,
+                segment: {
+                    borderDash: ({ p0, p1 }) => p1.parsed.x - p0.parsed.x > shortGap ? [5, 4] : undefined
+                }
             }] },
             options: {
                 animation: false, maintainAspectRatio: false,
@@ -49,11 +68,12 @@ document.querySelectorAll('.lp-dashboard').forEach(root => {
                 },
                 scales: {
                     x: {
-                        type: 'linear', min: start, max: end, grid: { display: false },
+                        type: 'linear', min: start, max: stop, grid: { display: false },
                         afterBuildTicks(scale) {
-                            const step = days === 1 ? 14400 : days === 7 ? 86400 : 432000;
+                            const intervals = [5, 10, 15, 30, 60, 120, 180, 240, 360, 480, 720, 1440, 2880, 4320, 7200];
+                            const step = intervals.find(minutes => minutes * 60 >= span / 7) * 60;
                             scale.ticks = [];
-                            for (let x = Math.ceil(start / step) * step; x <= end; x += step) {
+                            for (let x = Math.ceil(start / step) * step; x <= stop; x += step) {
                                 scale.ticks.push({ value: x });
                             }
                         },

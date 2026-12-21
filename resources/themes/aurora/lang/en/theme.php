@@ -10,6 +10,7 @@ return [
         'week' => '7d',
         'month' => '30d',
         'empty' => 'No samples for this period.',
+        'gaps' => 'Dashed lines connect measurements with missing samples in between.',
         'samples' => 'Samples every 15 minutes · Paris time',
         'live' => 'Paris live',
         'police' => 'Police and RAID',

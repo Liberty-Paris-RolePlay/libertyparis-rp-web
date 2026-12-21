@@ -10,6 +10,7 @@ return [
         'week' => '7 días',
         'month' => '30 días',
         'empty' => 'Sin datos en este período.',
+        'gaps' => 'Las líneas discontinuas indican que faltan muestras entre dos mediciones.',
         'samples' => 'Muestras cada 15 minutos · Hora de París',
         'live' => 'París en directo',
         'police' => 'Policía y RAID',
