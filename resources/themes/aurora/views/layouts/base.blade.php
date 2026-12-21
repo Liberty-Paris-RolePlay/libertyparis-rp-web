@@ -42,7 +42,7 @@
     <!-- Scripts -->
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
     <script src="{{ asset('vendor/axios/axios.min.js') }}" defer></script>
-    <script src="{{ asset('js/script.js') }}" defer></script>
+    <script src="{{ asset('js/script.js?v=2') }}" defer></script>
 
     <!-- Page level scripts -->
     @stack('scripts')
@@ -56,14 +56,14 @@
     <link href="{{ theme_asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
-    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=3') }}">
-    <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=4') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css?v=2') }}">
     @if($seasonal)
         <script defer src="{{ asset('libertyparis/seasons/theme.js?v=3') }}"></script>
     @endif
 </head>
 
-<body class="d-flex flex-column" style="min-height: 100vh; min-height: 100dvh" @if(dark_theme(true)) data-bs-theme="dark" @endif>
+<body class="d-flex flex-column" style="min-height: 100vh; min-height: 100dvh" data-bs-theme="{{ dark_theme(true) ? 'dark' : 'light' }}">
 <div id="app">
     @yield('app')
 </div>
