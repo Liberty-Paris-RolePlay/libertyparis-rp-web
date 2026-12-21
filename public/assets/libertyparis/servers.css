@@ -17,14 +17,18 @@
 .lp-server-photo {
     position: relative;
     min-height: 17rem;
+    overflow: hidden;
 }
 
 .lp-server-photo img {
     position: absolute;
-    width: 100%;
+    /* Keep the in-game overlay on the far right outside the frame. */
+    left: 0;
+    max-width: none;
+    width: 112%;
     height: 100%;
     object-fit: cover;
-    object-position: 46% center;
+    object-position: 32% center;
 }
 
 .lp-server-status {

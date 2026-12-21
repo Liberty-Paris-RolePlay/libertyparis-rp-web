@@ -29,7 +29,7 @@
 
         @if(! $servers->isEmpty())
             @push('styles')
-                <link rel="stylesheet" href="{{ asset('libertyparis/servers.css') }}">
+                <link rel="stylesheet" href="{{ asset('libertyparis/servers.css?v=2') }}">
             @endpush
 
             <section class="lp-servers mx-auto mb-5" aria-labelledby="servers-title">
@@ -47,7 +47,7 @@
                         @endphp
                         <article class="lp-server mb-3">
                             <div class="lp-server-photo">
-                                <img src="{{ asset('libertyparis/patrouille_nuit.jpg') }}" loading="lazy" alt="">
+                                <img src="{{ asset('libertyparis/banque-de-paris.jpg') }}" loading="lazy" alt="">
                                 <span data-online="{{ trans('theme::theme.server.online') }}" data-offline="{{ trans('messages.server.offline') }}"
                                       class="lp-server-status {{ $online ? 'is-online' : '' }}">
                                     {{ $online ? trans('theme::theme.server.online') : trans('messages.server.offline') }}
