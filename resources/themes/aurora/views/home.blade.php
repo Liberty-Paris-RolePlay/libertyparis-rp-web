@@ -169,11 +169,11 @@
             @endpush
         @endif
 
-        @if($posts->isNotEmpty())
-            <h2 class="text-center text-uppercase mb-3">
-                {{ trans('messages.news') }}
-            </h2>
+        <h2 class="text-center text-uppercase mb-3">
+            {{ trans('theme::theme.news.title') }}
+        </h2>
 
+        @if($posts->isNotEmpty())
             <div class="row gy-3">
                 @foreach($posts as $post)
                     <div class="col-md-6">
@@ -215,6 +215,8 @@
                     </div>
                 @endforeach
             </div>
+        @else
+            <p class="text-center text-body-secondary">{{ trans('theme::theme.news.empty') }}</p>
         @endif
     </div>
 @endsection
