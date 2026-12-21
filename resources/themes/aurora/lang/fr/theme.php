@@ -14,6 +14,7 @@ return [
         'week' => '7 j',
         'month' => '30 j',
         'empty' => 'Aucun relevé sur cette période.',
+        'gaps' => 'Les pointillés relient deux mesures séparées par un ou plusieurs relevés manquants.',
         'samples' => 'Relevés toutes les 15 minutes · Heure de Paris',
         'live' => 'Paris en direct',
         'police' => 'Police et RAID',

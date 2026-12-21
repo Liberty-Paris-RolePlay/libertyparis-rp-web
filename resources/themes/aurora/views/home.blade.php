@@ -120,7 +120,11 @@
                                     <canvas role="img" aria-label="{{ trans('theme::theme.server.players') }}"></canvas>
                                     <p class="text-body-secondary m-auto" hidden>{{ trans('theme::theme.server.empty') }}</p>
                                 </div>
-                                <small class="text-body-secondary">{{ trans('theme::theme.server.samples') }}</small>
+                                <small class="d-flex flex-wrap justify-content-between gap-2 text-body-secondary">
+                                    <span data-range></span>
+                                    <span>{{ trans('theme::theme.server.samples') }}</span>
+                                </small>
+                                <small class="text-body-secondary" data-gaps hidden>{{ trans('theme::theme.server.gaps') }}</small>
                             </div>
                             <div class="lp-city mt-3 p-3 p-md-4" hidden>
                                 <h4 class="h5 mb-3">{{ trans('theme::theme.server.live') }}</h4>
@@ -141,7 +145,7 @@
 
             @push('footer-scripts')
                 <script defer src="{{ asset('vendor/chart.js/chart.umd.js') }}"></script>
-                <script defer src="{{ asset('libertyparis/servers.js') }}"></script>
+                <script defer src="{{ asset('libertyparis/servers.js?v=2') }}"></script>
                 <script>
                     document.querySelectorAll('.lp-server-copy').forEach(button => {
                         if (!navigator.clipboard) return;
