@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'news' => [
+        'title' => 'Noticias',
+        'empty' => 'Todavía no hay noticias.',
+    ],
     'server' => [
         'record' => 'Récord registrado',
         'peak' => 'Pico en 24 h',

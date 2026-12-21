@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'news' => [
+        'title' => 'Actualités',
+        'empty' => 'Aucune actualité pour le moment.',
+    ],
     'server' => [
         'record' => 'Record relevé',
         'peak' => 'Pic sur 24 h',
