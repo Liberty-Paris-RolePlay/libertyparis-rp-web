@@ -1,0 +1,41 @@
+--- a/addons/azlink/lua/azlink/azlink.lua
++++ b/addons/azlink/lua/azlink/azlink.lua
+@@ -42,7 +42,19 @@
+ function AzLink:GetServerData( fullData )
+     local players = { }
+
++    local city = { police = 0, fire = 0, transport = 0 }
++    local categories = {
++        ["Police nationale"] = "police",
++        ["RAID"] = "police",
++        ["Sapeurs-pompiers"] = "fire",
++        ["Transports"] = "transport",
++    }
++
+     for _, localPlayer in ipairs( player.GetHumans( ) ) do
++        local job = RPExtraTeams and RPExtraTeams[localPlayer:Team()]
++        local group = job and categories[job.category]
++        if group then city[group] = city[group] + 1 end
++
+         table.insert( players, {
+             ["name"] = localPlayer:Nick( ),
+             ["uid"] = localPlayer:SteamID64( ),
+@@ -61,11 +73,15 @@
+         ["full"] = fullData,
+     }
+
++    baseData.worlds = {
++        map = game.GetMap(),
++        uptime = math.floor(RealTime()),
++        city = RPExtraTeams and city or nil,
++    }
++
+     if not fullData then return baseData end
+
+-    baseData.worlds = {
+-        ["entities"] = ents.GetCount( ),
+-    }
++    baseData.worlds.entities = ents.GetCount()
+
+     if serverstat ~= nil then
+         baseData.system = {
