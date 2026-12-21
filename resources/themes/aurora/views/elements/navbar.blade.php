@@ -12,8 +12,6 @@
             </div>
 
             <ul class="navbar-nav">
-                @include('elements.theme-selector', ['defaultDark' => true])
-
                 @auth
                     @include('elements.notifications')
 
