@@ -1,6 +1,30 @@
 <?php
 
 return [
+    'server' => [
+        'record' => 'Recorded high',
+        'peak' => '24h peak',
+        'average' => '7-day average',
+        'activity' => 'Player activity',
+        'day' => '24h',
+        'week' => '7d',
+        'month' => '30d',
+        'empty' => 'No samples for this period.',
+        'samples' => 'Samples every 15 minutes · Paris time',
+        'live' => 'Paris live',
+        'police' => 'Police and RAID',
+        'fire' => 'Firefighters',
+        'transport' => 'Transport',
+        'map' => 'Map',
+        'uptime' => 'Current session',
+        'stale' => 'Refresh unavailable',
+        'online' => 'Online',
+        'description' => 'Run a shop, join the police or plan a heist on the streets of Paris.',
+        'players' => 'Players online',
+        'available' => '{0} Server full|{1} One slot available|[2,*] :count slots available',
+        'copy' => 'Copy address',
+        'copied' => 'Address copied!',
+    ],
     'shop' => [
         'home' => 'Shop home',
         'store' => 'Store',

@@ -1,6 +1,30 @@
 <?php
 
 return [
+    'server' => [
+        'record' => 'Récord registrado',
+        'peak' => 'Pico en 24 h',
+        'average' => 'Media de 7 días',
+        'activity' => 'Actividad',
+        'day' => '24 h',
+        'week' => '7 días',
+        'month' => '30 días',
+        'empty' => 'Sin datos en este período.',
+        'samples' => 'Muestras cada 15 minutos · Hora de París',
+        'live' => 'París en directo',
+        'police' => 'Policía y RAID',
+        'fire' => 'Bomberos',
+        'transport' => 'Transporte',
+        'map' => 'Mapa',
+        'uptime' => 'Sesión actual',
+        'stale' => 'Actualización no disponible',
+        'online' => 'En línea',
+        'description' => 'Abre una tienda, únete a la policía o planea un atraco en las calles de París.',
+        'players' => 'Jugadores conectados',
+        'available' => '{0} Servidor lleno|{1} Una plaza libre|[2,*] :count plazas libres',
+        'copy' => 'Copiar dirección',
+        'copied' => '¡Dirección copiada!',
+    ],
     'shop' => [
         'home' => 'Inicio de la tienda',
         'store' => 'Tienda',
