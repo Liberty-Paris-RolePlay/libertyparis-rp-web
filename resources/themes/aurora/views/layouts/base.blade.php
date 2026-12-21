@@ -57,6 +57,7 @@
     @stack('styles')
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
     <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=3') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css') }}">
     @if($seasonal)
         <script defer src="{{ asset('libertyparis/seasons/theme.js?v=3') }}"></script>
     @endif
