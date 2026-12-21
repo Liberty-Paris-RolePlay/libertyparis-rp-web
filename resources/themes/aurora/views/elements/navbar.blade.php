@@ -11,6 +11,7 @@
                 </span>
             </div>
 
+            <div data-lp-picker></div>
             <ul class="navbar-nav">
                 @include('elements.theme-selector', ['defaultDark' => true])
 
