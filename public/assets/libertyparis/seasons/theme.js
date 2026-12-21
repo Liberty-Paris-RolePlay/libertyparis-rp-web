@@ -21,10 +21,61 @@
         return { 3: 'spring', 4: 'spring', 10: 'halloween', 12: 'christmas' }[month] || 'classic';
     }
 
-    picker.innerHTML = '<label><i class="bi bi-palette" aria-hidden="true"></i><span></span>'
-        + '<select aria-label="Ambiance du site"></select></label>';
-    const select = picker.querySelector('select');
-    for (const [value, label] of Object.entries(choices)) select.add(new Option(label, value));
+    const icons = { auto: 'calendar3', classic: 'palette', christmas: 'snow', halloween: 'moon-stars', spring: 'flower1' };
+    picker.innerHTML = '<button type="button" class="lp-trigger" aria-expanded="false" aria-controls="lp-options">'
+        + '<i class="bi bi-palette" aria-hidden="true"></i><span></span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>'
+        + '<div id="lp-options" role="group" aria-label="Ambiance du site" hidden></div>';
+    const trigger = picker.querySelector('.lp-trigger');
+    const panel = picker.querySelector('#lp-options');
+    for (const [value, label] of Object.entries(choices)) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.value = value;
+        option.innerHTML = '<i aria-hidden="true" class="bi bi-' + icons[value] + '"></i>' + label
+            + '<i aria-hidden="true" class="bi bi-check-lg"></i>';
+        option.onclick = () => {
+            save('lp_season', value);
+            apply(value);
+            showOptions(false);
+            trigger.focus();
+        };
+        panel.append(option);
+    }
+
+    function showOptions(open) {
+        panel.hidden = !open;
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) {
+            const rect = panel.getBoundingClientRect();
+            const offset = Math.max(8 - rect.left, Math.min(0, root.clientWidth - 8 - rect.right));
+            panel.style.translate = offset + 'px';
+            panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        } else {
+            panel.style.translate = '';
+        }
+    }
+
+    trigger.onclick = () => showOptions(panel.hidden);
+    picker.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+            showOptions(false);
+            trigger.focus();
+        } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+            event.preventDefault();
+            if (panel.hidden || event.target === trigger) return showOptions(true);
+            const next = event.key === 'ArrowDown'
+                ? event.target.nextElementSibling || panel.firstElementChild
+                : event.target.previousElementSibling || panel.lastElementChild;
+            next.focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!panel.hidden && !picker.contains(event.target)) showOptions(false);
+    });
+    picker.addEventListener('focusout', event => {
+        if (event.relatedTarget && !picker.contains(event.relatedTarget)) showOptions(false);
+    });
+    window.addEventListener('resize', () => showOptions(false));
 
     // The ribbons tile at a fixed width so the ornaments keep their proportions.
     function ribbon(season) {
@@ -107,10 +158,12 @@
     function apply(preferred = read('lp_season')) {
         visibility.disconnect();
         resize.disconnect();
-        select.value = Object.hasOwn(choices, preferred) ? preferred : 'auto';
-        const season = select.value === 'auto' ? calendar() : select.value;
-        picker.querySelector('span').textContent = select.value === 'auto' ? 'Auto · ' + choices[season] : choices[season];
-        picker.title = 'Ambiance du site · ' + choices[season];
+        const mode = Object.hasOwn(choices, preferred) ? preferred : 'auto';
+        const season = mode === 'auto' ? calendar() : mode;
+        const caption = mode === 'auto' ? 'Auto · ' + choices[season] : choices[season];
+        trigger.querySelector('span').textContent = caption;
+        trigger.setAttribute('aria-label', 'Ambiance du site · ' + caption);
+        for (const option of panel.children) option.setAttribute('aria-pressed', String(option.value === mode));
         hero?.querySelectorAll('.lp-scene, .lp-motion').forEach(el => el.remove());
         if (season === 'classic') {
             delete root.dataset.lpSeason;
@@ -120,10 +173,6 @@
         if (hero) decorate(season);
     }
 
-    select.onchange = () => {
-        save('lp_season', select.value);
-        apply(select.value);
-    };
     window.addEventListener('pageshow', event => { if (event.persisted) apply(); });
     apply();
 })();
