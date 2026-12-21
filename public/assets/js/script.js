@@ -151,6 +151,10 @@ document.querySelectorAll('[data-theme-value]').forEach(function (el) {
         ev.preventDefault()
 
         const theme = el.getAttribute('data-theme-value')
+        const tooltip = el.querySelector('[data-bs-toggle="tooltip"]')
+        if (tooltip) {
+            bootstrap.Tooltip.getInstance(tooltip)?.hide()
+        }
 
         document.body.setAttribute('data-bs-theme', theme)
 
