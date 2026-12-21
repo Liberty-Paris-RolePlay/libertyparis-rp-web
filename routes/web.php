@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/servers/{server}/activity', [HomeController::class, 'activity'])
+    ->whereNumber('server')->name('servers.activity');
 
 Route::prefix('user')->namespace('Azuriom\\Http\\Controllers')->group(function () {
     Auth::routes([
