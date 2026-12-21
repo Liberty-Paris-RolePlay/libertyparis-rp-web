@@ -55,6 +55,21 @@
                 @csrf
 
                 <div class="mb-3">
+                    <label class="form-label" for="seasonInput">Ambiance du site</label>
+                    <select id="seasonInput" name="season" class="form-select @error('season') is-invalid @enderror" aria-describedby="seasonHelp" required>
+                        @foreach(['classic' => 'Classique', 'christmas' => 'Noël', 'halloween' => 'Halloween', 'spring' => 'Cerisiers', 'auto' => 'Automatique'] as $value => $label)
+                            <option value="{{ $value }}" @selected(old('season', theme_config('season', 'classic')) === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    @error('season')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-text" id="seasonHelp">
+                        Ce choix s’applique à tous les visiteurs du site. En mode automatique, les cerisiers apparaissent en mars et avril, Halloween en octobre et Noël en décembre. Le reste de l’année, le site garde son apparence classique.
+                    </div>
+                </div>
+
+                <div class="mb-3">
                     <label class="form-label" for="colorInput">{{ trans('messages.fields.color') }}</label>
                     <input type="color" class="form-control form-control-color color-picker @error('color') is-invalid @enderror" id="colorInput" name="color" value="{{ old('color', theme_config('color', '#00e0ff')) }}" required>
 

@@ -1,6 +1,6 @@
 <div class="text-body bg-dark" data-bs-theme="dark">
     <div class="container">
-        <div class="navbar navbar-expand-md py-0">
+        <div class="navbar navbar-expand-md py-0 lp-account-bar">
             <div class="navbar-nav me-auto">
                 <span class="text-uppercase fw-bold py-2">
                     @if($server && $server->isOnline())
@@ -11,7 +11,6 @@
                 </span>
             </div>
 
-            <div data-lp-picker></div>
             <ul class="navbar-nav">
                 @include('elements.theme-selector', ['defaultDark' => true])
 

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 @include('elements.base')
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@php
+    $season = theme_config('season', 'classic');
+    if ($season === 'auto') {
+        $season = match (now('Europe/Paris')->month) {
+            3, 4 => 'spring',
+            10 => 'halloween',
+            12 => 'christmas',
+            default => 'classic',
+        };
+    }
+    $seasonal = in_array($season, ['christmas', 'halloween', 'spring'], true);
+@endphp
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if($seasonal) data-lp-season="{{ $season }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,8 +56,10 @@
     <link href="{{ theme_asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
-    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css') }}">
-    <script defer src="{{ asset('libertyparis/seasons/theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=3') }}">
+    @if($seasonal)
+        <script defer src="{{ asset('libertyparis/seasons/theme.js?v=3') }}"></script>
+    @endif
 </head>
 
 <body @if(dark_theme(true)) data-bs-theme="dark" @endif>
