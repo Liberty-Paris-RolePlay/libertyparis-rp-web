@@ -63,12 +63,12 @@
     @endif
 </head>
 
-<body @if(dark_theme(true)) data-bs-theme="dark" @endif>
+<body class="d-flex flex-column" style="min-height: 100vh; min-height: 100dvh" @if(dark_theme(true)) data-bs-theme="dark" @endif>
 <div id="app">
     @yield('app')
 </div>
 
-<footer class="footer" data-bs-theme="dark">
+<footer class="footer mt-auto" data-bs-theme="dark">
     <div class="text-body bg-dark-subtle py-5">
         <div class="container">
             <div class="row gy-3">
