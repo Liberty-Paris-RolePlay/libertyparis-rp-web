@@ -44,6 +44,8 @@
     <link href="{{ theme_asset('css/style.css') }}" rel="stylesheet">
     @stack('styles')
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
+    <link rel="stylesheet" href="{{ theme_asset('seasons/style.css') }}">
+    <script defer src="{{ theme_asset('seasons/theme.js') }}"></script>
 </head>
 
 <body @if(dark_theme(true)) data-bs-theme="dark" @endif>
