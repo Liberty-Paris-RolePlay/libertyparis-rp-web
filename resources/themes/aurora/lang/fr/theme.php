@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'shop' => [
+        'home' => 'Accueil boutique',
+        'store' => 'Magasin',
+        'credits' => 'Acheter des Crédits',
+    ],
     'footer_links_title' => 'Liens',
 
     'config' => [

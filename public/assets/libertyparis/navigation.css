@@ -1,0 +1,105 @@
+/* Keep the dropdowns above the seasonal banner and below Bootstrap dialogs. */
+#app > .header {
+    position: relative;
+    z-index: 1000;
+}
+
+.header .lp-main-nav .navbar-nav.me-auto {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.lp-main-nav .navbar-socials {
+    justify-content: center;
+}
+
+.lp-main-nav .dropdown-menu {
+    font-size: .875rem;
+}
+
+.lp-main-nav .nav-link {
+    white-space: nowrap;
+}
+
+.header .dropdown-menu {
+    max-width: calc(100vw - 1.5rem);
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: .4rem;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem #0005;
+}
+
+.header .dropdown-item {
+    padding: .45rem .8rem;
+    font-weight: 600;
+    border-radius: .35rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-bs-theme="dark"] .header .dropdown-menu,
+.header [data-bs-theme="dark"] .dropdown-menu {
+    --bs-dropdown-bg: #2b3035;
+    --bs-dropdown-link-hover-bg: rgba(var(--bs-primary-rgb), .1);
+    --bs-dropdown-link-hover-color: var(--bs-primary);
+}
+
+.lp-account-bar .user-nav-link {
+    max-width: 40vw;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.lp-account-bar .user-nav-link img {
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .header .dropdown-menu {
+        width: max-content;
+    }
+
+    .lp-account-bar .dropdown-list {
+        max-width: min(24rem, 55vw);
+    }
+
+    .lp-main-nav .nav-item:last-child .dropdown-menu {
+        right: 0;
+        left: auto;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    .lp-main-nav > .container {
+        max-width: 1320px;
+    }
+
+    .lp-main-nav .nav-item {
+        margin-inline: 0;
+    }
+
+    .lp-main-nav .navbar-nav.me-auto {
+        max-width: 760px;
+        margin-left: auto;
+    }
+
+    .lp-main-nav .navbar-socials .nav-link {
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .header .lp-main-nav .navbar-nav.me-auto {
+        align-items: stretch;
+    }
+
+    .lp-account-bar .dropdown {
+        position: static;
+    }
+
+    .lp-account-bar .dropdown-menu {
+        max-width: 100%;
+    }
+}

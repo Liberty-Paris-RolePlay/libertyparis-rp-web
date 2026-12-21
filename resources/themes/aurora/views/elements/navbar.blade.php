@@ -20,10 +20,10 @@
                     <li class="nav-item dropdown">
                         <a id="userDropdown" class="nav-link dropdown-toggle user-nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                             <img src="{{ auth()->user()->getAvatar(150) }}" class="rounded me-2" alt="{{ auth()->user()->name }}" height="24">
-                            {{ Auth::user()->name }}<span class="me-1"></span>
+                            <span class="text-truncate me-1">{{ Auth::user()->name }}</span>
                         </a>
 
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                             <a class="dropdown-item" href="{{ route('profile.index') }}">
                                 {{ trans('messages.nav.profile') }}
                             </a>
@@ -69,7 +69,7 @@
     </div>
 </div>
 
-<nav class="navbar navbar-expand-md bg-dark-subtle">
+<nav class="navbar navbar-expand-md bg-dark-subtle lp-main-nav">
     <div class="container">
         <a class="navbar-brand me-4" href="{{ route('home') }}">
             @if(setting('logo'))
@@ -87,7 +87,21 @@
             <!-- Left Side Of Navbar -->
             <ul class="navbar-nav me-auto">
                 @foreach($navbar as $element)
-                    @if(!$element->isDropdown())
+                    @if($element->type === 'link' && in_array(rtrim($element->value, '/'), ['https://boutique.libertyparis-rp.fr', 'https://boutique.libertyparis-rp.fr/index.php'], true))
+                        <li class="nav-item dropdown">
+                            <button type="button" class="nav-link dropdown-toggle" id="shopDropdown{{ $element->id }}"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                {{ $element->name }}
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="shopDropdown{{ $element->id }}">
+                                @foreach(['index.php' => 'home', 'store.php?page=server' => 'store', 'store.php?page=credits' => 'credits'] as $path => $label)
+                                    <a class="dropdown-item" href="https://boutique.libertyparis-rp.fr/{{ $path }}" @if($element->new_tab) target="_blank" rel="noopener" @endif>
+                                        {{ trans('theme::theme.shop.'.$label) }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </li>
+                    @elseif(!$element->isDropdown())
                         <li class="nav-item">
                             <a class="nav-link @if($element->isCurrent()) active @endif" href="{{ $element->getLink() }}" @if($element->new_tab) target="_blank" rel="noopener" @endif>
                                 {{ $element->name }}
