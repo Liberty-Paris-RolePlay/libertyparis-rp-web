@@ -85,21 +85,7 @@
             <!-- Left Side Of Navbar -->
             <ul class="navbar-nav me-auto">
                 @foreach($navbar as $element)
-                    @if($element->type === 'link' && in_array(rtrim($element->value, '/'), ['https://boutique.libertyparis-rp.fr', 'https://boutique.libertyparis-rp.fr/index.php'], true))
-                        <li class="nav-item dropdown">
-                            <button type="button" class="nav-link dropdown-toggle" id="shopDropdown{{ $element->id }}"
-                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                {{ $element->name }}
-                            </button>
-                            <div class="dropdown-menu" aria-labelledby="shopDropdown{{ $element->id }}">
-                                @foreach(['index.php' => 'home', 'store.php?page=server' => 'store', 'store.php?page=credits' => 'credits'] as $path => $label)
-                                    <a class="dropdown-item" href="https://boutique.libertyparis-rp.fr/{{ $path }}" @if($element->new_tab) target="_blank" rel="noopener" @endif>
-                                        {{ trans('theme::theme.shop.'.$label) }}
-                                    </a>
-                                @endforeach
-                            </div>
-                        </li>
-                    @elseif(!$element->isDropdown())
+                    @if(!$element->isDropdown())
                         <li class="nav-item">
                             <a class="nav-link @if($element->isCurrent()) active @endif" href="{{ $element->getLink() }}" @if($element->new_tab) target="_blank" rel="noopener" @endif>
                                 {{ $element->name }}
