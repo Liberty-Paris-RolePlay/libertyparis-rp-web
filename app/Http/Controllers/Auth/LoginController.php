@@ -154,7 +154,20 @@ class LoginController extends Controller
         $driver = game()->getSocialiteDriverName();
 
         try {
-            $userProfile = Socialite::driver($driver)->user();
+            $provider = Socialite::driver($driver);
+
+            // TrustProxies forces generated links to HTTPS, but OpenID compares
+            // the actual request URL. Only restore HTTPS on the configured origin.
+            if ($driver === 'steam' && ! $request->secure()
+                && $request->header('X-Forwarded-Proto') === 'https'
+                && rtrim((string) config('app.url'), '/') === 'https://'.$request->getHttpHost()) {
+                $callback = clone $request;
+                $callback->server->set('HTTPS', 'on');
+                $callback->server->set('SERVER_PORT', 443);
+                $provider->setRequest($callback);
+            }
+
+            $userProfile = $provider->user();
         } catch (InvalidStateException|GuzzleException $e) {
             if ($driver !== 'steam') {
                 throw $e;
