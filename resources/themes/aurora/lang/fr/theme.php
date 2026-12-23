@@ -8,7 +8,8 @@ return [
     'server' => [
         'unique' => 'Joueurs uniques sur 7 j',
         'record' => 'Record de joueurs',
-        'hours' => 'Heures de jeu estimées',
+        'registered' => 'Joueurs enregistrés',
+        'peak' => 'Pic sur 24 h',
         'new' => 'Nouveaux joueurs sur 7 j',
         'collecting' => 'En collecte',
         'new_hint' => 'Première apparition dans les relevés AzLink. Sept jours de collecte initiale sont nécessaires.',

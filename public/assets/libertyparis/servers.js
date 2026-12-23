@@ -110,16 +110,23 @@ document.querySelectorAll('.lp-dashboard').forEach(root => {
         find('.progress-bar').style.width = (data.capacity ? Math.min(100, data.players / data.capacity * 100) : 0) + '%';
 
         root.querySelectorAll('[data-stat]').forEach(node => {
-            const value = data[node.dataset.stat];
+            let value = data[node.dataset.stat];
+            if (node.dataset.stat === 'registered') {
+                const fallback = value == null;
+                const card = node.parentElement;
+                card.querySelector('i').className = fallback ? 'bi bi-graph-up-arrow' : 'bi bi-person-vcard';
+                node.nextElementSibling.hidden = fallback;
+                card.lastElementChild.hidden = !fallback;
+                if (fallback) value = data.peak;
+            }
             const collecting = node.dataset.stat === 'new' && data.collecting;
             node.classList.toggle('is-collecting', !!collecting);
             if (collecting) {
                 node.textContent = find('.lp-metrics').dataset.collecting;
                 return;
             }
-            const suffix = node.dataset.stat === 'hours' ? ' h' : '';
             const prefix = node.dataset.stat === 'new' && value > 0 ? '+' : '';
-            node.textContent = value == null ? '—' : prefix + number.format(value) + suffix;
+            node.textContent = value == null ? '—' : prefix + number.format(value);
         });
         find('.lp-activity').hidden = false;
         find('.lp-chart').hidden = !window.Chart;

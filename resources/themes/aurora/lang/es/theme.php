@@ -8,7 +8,8 @@ return [
     'server' => [
         'unique' => 'Jugadores únicos (7 días)',
         'record' => 'Récord de jugadores',
-        'hours' => 'Horas de juego estimadas',
+        'registered' => 'Jugadores registrados',
+        'peak' => 'Pico en 24 h',
         'new' => 'Nuevos jugadores (7 días)',
         'collecting' => 'Recopilando',
         'new_hint' => 'Primera aparición en los registros de AzLink. Requiere siete días iniciales de seguimiento.',

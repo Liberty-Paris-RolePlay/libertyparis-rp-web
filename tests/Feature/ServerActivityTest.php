@@ -84,19 +84,16 @@ class ServerActivityTest extends TestCase
         $this->assertDatabaseCount('server_visits', 5);
     }
 
-    public function test_hours_use_all_history_but_skip_missing_intervals(): void
+    public function test_registered_count_is_optional_and_independent_of_live_players(): void
     {
         $server = Server::create(['name' => 'Paris', 'address' => 'localhost', 'type' => 'azlink']);
-        $server->updateData(['players' => 30]);
-        foreach ([50015 => 8, 50000 => 16, 15 => 4, 0 => 20] as $minutes => $count) {
-            $sample = $server->stats()->make(['players' => $count]);
-            $sample->created_at = now()->subMinutes($minutes);
-            $sample->save();
+        foreach ([null, 'invalid', -1, 0, 1234] as $count) {
+            $server->updateData(['players' => 30, 'registered_players' => $count]);
+            $activity = ServerActivity::snapshot($server);
+            $this->assertSame(is_int($count) && $count >= 0 ? $count : null, $activity['registered']);
+            $this->assertSame(30, $activity['record']);
+            $this->assertSame(30, $activity['peak']);
+            $this->assertArrayNotHasKey('hours', $activity);
         }
-
-        $activity = ServerActivity::snapshot($server);
-        $this->assertSame(6.0, $activity['hours']);
-        $this->assertSame(30, $activity['record']);
-        $this->assertNull($activity['unique']);
     }
 }
