@@ -7,6 +7,12 @@
         @include('elements.navbar')
     </header>
 
+    @if(session('error'))
+        <div class="container pt-3">
+            @include('elements.session-alerts')
+        </div>
+    @endif
+
     <div class="home-header z-3" style="background: url('{{ setting('background') ? image_url(setting('background')) : 'https://via.placeholder.com/2000x500' }}') top / cover no-repeat">
         <div class="container h-100">
             <div class="h-100 row align-items-center justify-content-center">
