@@ -60,28 +60,6 @@ class ServerActivity
         });
     }
 
-    private static function hours(Server $server): ?float
-    {
-        return Cache::remember('lp.hours.'.$server->id, 900, function () use ($server) {
-            $previous = null;
-            $seconds = null;
-            $samples = $server->stats()->select(['players', 'created_at'])->orderBy('created_at')->toBase();
-
-            foreach ($samples->cursor() as $sample) {
-                if ($previous) {
-                    $gap = strtotime($sample->created_at) - strtotime($previous->created_at);
-                    // Do not extrapolate across missing samples or downtime.
-                    if ($gap > 0 && $gap <= 25 * 60) {
-                        $seconds += $gap * ($previous->players + $sample->players) / 2;
-                    }
-                }
-                $previous = $sample;
-            }
-
-            return $seconds === null ? null : round($seconds / 3600, 1);
-        });
-    }
-
     public static function snapshot(Server $server): array
     {
         $data = $server->getData();
@@ -90,6 +68,7 @@ class ServerActivity
         $free = max(0, $capacity - $players);
         $city = $data['city'] ?? null;
 
+        $registered = $data['registered_players'] ?? null;
         $history = self::history($server);
         $record = max($history['record'], $server->player_record, $players ?: null);
 
@@ -106,7 +85,8 @@ class ServerActivity
             ] : null,
             ...$history,
             ...self::visits($server),
-            'hours' => self::hours($server),
+            'registered' => is_int($registered) && $registered >= 0 ? $registered : null,
+            'peak' => max($history['peak'], $players ?: null),
             'record' => $record === null ? null : (int) $record,
         ];
     }

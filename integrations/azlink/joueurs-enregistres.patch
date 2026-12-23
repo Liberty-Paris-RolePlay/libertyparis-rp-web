@@ -1,0 +1,36 @@
+--- a/addons/azlink/lua/azlink/azlink.lua
++++ b/addons/azlink/lua/azlink/azlink.lua
+@@ -40,4 +40,27 @@ function AzLink:Ping( )
+ end
+
++-- DarkRP also stores a legacy UniqueID row for each Steam account.
++local registeredPlayers
++local nextCount = 0
++
++local function getRegisteredPlayers()
++    if not MySQLite or not MySQLite.queryValue then return nil end
++    if RealTime() >= nextCount then
++        nextCount = RealTime() + 300
++        local ok = pcall(MySQLite.queryValue, [[
++            SELECT COUNT(*) FROM darkrp_player
++            WHERE uid BETWEEN 76561197960265729 AND 76561202255233023
++        ]], function(value)
++            registeredPlayers = tonumber(value)
++        end, function()
++            registeredPlayers = nil
++            return true
++        end)
++        if not ok then registeredPlayers = nil end
++    end
++
++    return registeredPlayers
++end
++
+ function AzLink:GetServerData( fullData )
+     local players = { }
+@@ -75,4 +98,5 @@ function AzLink:GetServerData( fullData )
+
+     baseData.worlds = {
++        registered_players = getRegisteredPlayers(),
+         map = game.GetMap(),
+         uptime = math.floor(RealTime()),

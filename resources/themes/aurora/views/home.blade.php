@@ -103,11 +103,14 @@
                         </article>
                         <div class="lp-activity" hidden>
                             <div class="lp-metrics mb-3" data-collecting="{{ trans('theme::theme.server.collecting') }}">
-                                @foreach(['unique' => 'people', 'record' => 'trophy', 'hours' => 'clock-history', 'new' => 'person-plus'] as $key => $icon)
+                                @foreach(['unique' => 'people', 'record' => 'trophy', 'registered' => 'person-vcard', 'new' => 'person-plus'] as $key => $icon)
                                     <div class="lp-metric" @if($key === 'new') title="{{ trans('theme::theme.server.new_hint') }}" @endif>
                                         <i class="bi bi-{{ $icon }}" aria-hidden="true"></i>
                                         <strong data-stat="{{ $key }}">—</strong>
                                         <span>{{ trans('theme::theme.server.'.$key) }}</span>
+                                        @if($key === 'registered')
+                                            <span hidden>{{ trans('theme::theme.server.peak') }}</span>
+                                        @endif
                                     </div>
                                 @endforeach
                             </div>
@@ -140,7 +143,7 @@
 
             @push('footer-scripts')
                 <script defer src="{{ asset('vendor/chart.js/chart.umd.js') }}"></script>
-                <script defer src="{{ asset('libertyparis/servers.js?v=4') }}"></script>
+                <script defer src="{{ asset('libertyparis/servers.js?v=5') }}"></script>
                 <script>
                     document.querySelectorAll('.lp-server-copy').forEach(button => {
                         if (!navigator.clipboard) return;

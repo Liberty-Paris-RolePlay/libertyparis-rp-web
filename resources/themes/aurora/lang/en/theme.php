@@ -8,7 +8,8 @@ return [
     'server' => [
         'unique' => 'Unique players (7d)',
         'record' => 'Player record',
-        'hours' => 'Estimated hours played',
+        'registered' => 'Registered players',
+        'peak' => '24h peak',
         'new' => 'New players (7d)',
         'collecting' => 'Collecting',
         'new_hint' => 'First appearance in AzLink samples. Requires seven initial days of tracking.',
