@@ -1,4 +1,4 @@
-# Paris en direct pour AzLink 1.0.1
+# Intégration DarkRP pour AzLink 1.0.1
 
 Ce correctif concerne le serveur Garry’s Mod. La fusion dans le dépôt web ne modifie pas le serveur de jeu.
 
@@ -15,8 +15,19 @@ Ce correctif concerne le serveur Garry’s Mod. La fusion dans le dépôt web ne
    git apply paris-en-direct.patch
    ```
 
-4. Redémarrer le serveur de jeu lors de la prochaine maintenance. Après le prochain envoi AzLink, vérifier les effectifs, la carte et la durée sur la page d’accueil Aurora avec la [PR web #10](https://github.com/Liberty-Paris-RolePlay/libertyparis-rp-web/pull/10) déployée.
-
-Le bloc reste masqué si les catégories DarkRP ne sont pas disponibles. La carte et l’historique de fréquentation du site fonctionnent sans cette extension. Après une mise à jour d’AzLink, vérifier que les ajouts sont toujours présents.
+4. Redémarrer le serveur de jeu lors de la prochaine maintenance. Après une mise à jour d’AzLink, vérifier que les ajouts sont toujours présents. L’ancien encart « Paris en direct » a été retiré de l’accueil Aurora.
 
 Pour revenir en arrière, restaurer le fichier sauvegardé puis redémarrer le serveur de jeu.
+
+## Joueurs enregistrés
+
+Sur AzLink 1.0.1 avec le correctif ci-dessus, vérifier si le fichier contient déjà `registered_players`. Sinon, sauvegarder le fichier Lua, copier `joueurs-enregistres.patch` dans le dossier `garrysmod` et y exécuter les commandes suivantes.
+
+```sh
+git apply --check joueurs-enregistres.patch
+git apply joueurs-enregistres.patch
+```
+
+Redémarrer le serveur de jeu en maintenance puis vérifier la carte après les prochains envois AzLink. Aucune migration web supplémentaire. Pour annuler, restaurer le fichier sauvegardé et redémarrer.
+
+Le compteur interroge au maximum toutes les cinq minutes la clé primaire `uid` de `darkrp_player` via MySQLite. Il ne retient que les SteamID64 individuels et exclut les anciennes lignes UniqueID. Seul le total est ajouté aux données envoyées. Il dépend des comptes conservés dans la base active, y compris après une éventuelle réinitialisation. Si ce total manque, la carte affiche le pic de fréquentation sur 24 h.
