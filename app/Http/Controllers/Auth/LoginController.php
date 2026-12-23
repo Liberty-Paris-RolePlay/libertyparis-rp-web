@@ -7,15 +7,18 @@ use Azuriom\Models\ActionLog;
 use Azuriom\Models\User;
 use Azuriom\Providers\RouteServiceProvider;
 use Exception;
+use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Socialite\Contracts\User as SocialUser;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
 use Symfony\Component\HttpFoundation\Response;
 
 class LoginController extends Controller
@@ -148,7 +151,47 @@ class LoginController extends Controller
     {
         abort_if(! game()->loginWithOAuth(), 404);
 
-        $userProfile = Socialite::driver(game()->getSocialiteDriverName())->user();
+        $driver = game()->getSocialiteDriverName();
+
+        try {
+            $provider = Socialite::driver($driver);
+
+            // TrustProxies forces generated links to HTTPS, but OpenID compares
+            // the actual request URL. Only restore HTTPS on the configured origin.
+            if ($driver === 'steam' && ! $request->secure()
+                && $request->header('X-Forwarded-Proto') === 'https'
+                && rtrim((string) config('app.url'), '/') === 'https://'.$request->getHttpHost()) {
+                $callback = clone $request;
+                $callback->server->set('HTTPS', 'on');
+                $callback->server->set('SERVER_PORT', 443);
+                $provider->setRequest($callback);
+            }
+
+            $userProfile = $provider->user();
+        } catch (InvalidStateException|GuzzleException $e) {
+            if ($driver !== 'steam') {
+                throw $e;
+            }
+
+            if ($e instanceof InvalidStateException && $request->input('openid_mode') === 'cancel') {
+                return to_route('home')->with('error', 'Connexion Steam annulée. Tu peux te reconnecter quand tu veux.');
+            }
+
+            // Steam request URLs can contain the API key. Never log the full exception here.
+            Log::warning('Steam login failed', [
+                'exception' => $e::class,
+                'code' => $e->getCode(),
+                'https' => $request->secure(),
+                'stage' => $e instanceof InvalidStateException
+                    ? ($e->getMessage() === 'Invalid SteamID' ? 'openid' : 'session')
+                    : 'http',
+            ]);
+
+            return to_route('home')->with('error', $e instanceof InvalidStateException
+                ? 'Connexion Steam non validée. Relance la connexion depuis cette page dans un seul onglet.'
+                : 'La vérification auprès de Steam a échoué. Réessaie dans quelques instants.');
+        }
+
         $user = User::firstWhere('game_id', (string) $userProfile->getId());
 
         if ($user === null) {
