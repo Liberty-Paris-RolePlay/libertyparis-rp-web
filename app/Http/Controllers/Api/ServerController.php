@@ -7,6 +7,7 @@ use Azuriom\Http\Controllers\Controller;
 use Azuriom\Http\Resources\ServerCollection;
 use Azuriom\Models\Server;
 use Azuriom\Models\User;
+use Azuriom\Support\ServerActivity;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
@@ -71,6 +72,15 @@ class ServerController extends Controller
             ...$request->json('system', []),
             ...$request->json('worlds', []),
         ], $request->json('full', false));
+
+        if ($request->json('platform.type') === 'GMOD') {
+            try {
+                ServerActivity::track($server, $players);
+            } catch (\Throwable $exception) {
+                // Statistics must never block delivery of AzLink commands.
+                report($exception);
+            }
+        }
 
         $users = User::whereIn($uidKey ? 'game_id' : 'name', $players)->get();
         $commands = $server->commands()
