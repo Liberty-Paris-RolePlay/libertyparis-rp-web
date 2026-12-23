@@ -111,20 +111,17 @@ document.querySelectorAll('.lp-dashboard').forEach(root => {
 
         root.querySelectorAll('[data-stat]').forEach(node => {
             const value = data[node.dataset.stat];
-            node.textContent = value == null ? '—' : number.format(value);
+            const collecting = node.dataset.stat === 'new' && data.collecting;
+            node.classList.toggle('is-collecting', !!collecting);
+            if (collecting) {
+                node.textContent = find('.lp-metrics').dataset.collecting;
+                return;
+            }
+            const suffix = node.dataset.stat === 'hours' ? ' h' : '';
+            const prefix = node.dataset.stat === 'new' && value > 0 ? '+' : '';
+            node.textContent = value == null ? '—' : prefix + number.format(value) + suffix;
         });
         find('.lp-activity').hidden = false;
-        find('.lp-city').hidden = !online || !data.city;
-        if (data.city) {
-            const minutes = Math.floor(data.uptime / 60);
-            const fields = { ...data.city, map: data.map,
-                uptime: data.uptime == null ? null : Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min' };
-            root.querySelectorAll('[data-city]').forEach(node => {
-                const value = fields[node.dataset.city];
-                node.parentElement.hidden = value == null;
-                node.textContent = value;
-            });
-        }
         find('.lp-chart').hidden = !window.Chart;
         if (data.points && window.Chart) {
             history = data;

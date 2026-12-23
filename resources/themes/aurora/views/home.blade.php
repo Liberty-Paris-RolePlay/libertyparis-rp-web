@@ -35,7 +35,7 @@
 
         @if(! $servers->isEmpty())
             @push('styles')
-                <link rel="stylesheet" href="{{ asset('libertyparis/servers.css?v=2') }}">
+                <link rel="stylesheet" href="{{ asset('libertyparis/servers.css?v=4') }}">
             @endpush
 
             <section class="lp-servers mx-auto mb-5" aria-labelledby="servers-title">
@@ -102,9 +102,9 @@
                             </div>
                         </article>
                         <div class="lp-activity" hidden>
-                            <div class="lp-metrics mb-3">
-                                @foreach(['players' => 'people', 'record' => 'trophy', 'peak' => 'graph-up-arrow', 'average' => 'calendar-week'] as $key => $icon)
-                                    <div class="lp-metric">
+                            <div class="lp-metrics mb-3" data-collecting="{{ trans('theme::theme.server.collecting') }}">
+                                @foreach(['unique' => 'people', 'record' => 'trophy', 'hours' => 'clock-history', 'new' => 'person-plus'] as $key => $icon)
+                                    <div class="lp-metric" @if($key === 'new') title="{{ trans('theme::theme.server.new_hint') }}" @endif>
                                         <i class="bi bi-{{ $icon }}" aria-hidden="true"></i>
                                         <strong data-stat="{{ $key }}">—</strong>
                                         <span>{{ trans('theme::theme.server.'.$key) }}</span>
@@ -132,17 +132,6 @@
                                 </small>
                                 <small class="text-body-secondary" data-gaps hidden>{{ trans('theme::theme.server.gaps') }}</small>
                             </div>
-                            <div class="lp-city mt-3 p-3 p-md-4" hidden>
-                                <h4 class="h5 mb-3">{{ trans('theme::theme.server.live') }}</h4>
-                                <dl class="d-flex gap-4 flex-wrap justify-content-between mb-0">
-                                    @foreach(['police', 'fire', 'transport', 'map', 'uptime'] as $key)
-                                        <div>
-                                            <dt class="small text-body-secondary">{{ trans('theme::theme.server.'.$key) }}</dt>
-                                            <dd class="mb-0 fw-bold" data-city="{{ $key }}"></dd>
-                                        </div>
-                                    @endforeach
-                                </dl>
-                            </div>
                         </div>
                         <small class="text-body-secondary" data-stale hidden>{{ trans('theme::theme.server.stale') }}</small>
                     </div>
@@ -151,7 +140,7 @@
 
             @push('footer-scripts')
                 <script defer src="{{ asset('vendor/chart.js/chart.umd.js') }}"></script>
-                <script defer src="{{ asset('libertyparis/servers.js?v=2') }}"></script>
+                <script defer src="{{ asset('libertyparis/servers.js?v=4') }}"></script>
                 <script>
                     document.querySelectorAll('.lp-server-copy').forEach(button => {
                         if (!navigator.clipboard) return;
