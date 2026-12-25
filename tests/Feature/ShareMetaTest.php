@@ -18,6 +18,14 @@ class ShareMetaTest extends TestCase
         return view('elements.share')->render();
     }
 
+    public function test_guide_has_its_own_canonical_url(): void
+    {
+        $guide = config('liberty-guides.metiers');
+        $html = $this->renderShare('/metiers', $guide['title'], $guide['description']);
+        $this->assertStringContainsString('rel="canonical" href="https://libertyparis-rp.fr/metiers"', $html);
+        $this->assertStringContainsString($guide['description'], $html);
+    }
+
     public function test_home_and_public_pages(): void
     {
         $home = $this->renderShare('/?utm_source=discord', 'Accueil');

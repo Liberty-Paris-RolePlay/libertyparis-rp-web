@@ -20,6 +20,9 @@ final class PublicContent
     public static function urls(): array
     {
         $urls = [route('home') => null];
+        foreach (array_keys(config('liberty-guides')) as $slug) {
+            $urls[route('guides.'.$slug)] = null;
+        }
         foreach (['forum.home', 'faq.index', 'wiki.index', 'gallery.home', 'staff.index'] as $name) {
             if (Route::has($name)) {
                 $urls[route($name)] = null;
