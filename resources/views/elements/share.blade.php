@@ -1,0 +1,51 @@
+@php
+    $site = site_name();
+    $banner = 'https://libertyparis-rp.fr/storage/img/banniere.png';
+    $alt = 'Liberty Paris, la tour Eiffel illuminée entre deux réverbères';
+    $path = request()->path();
+    $descriptions = [
+        '/' => 'Rejoins Liberty Paris sur Garry’s Mod. Découvre le serveur Semi-Serious RP, ses métiers et les histoires de la communauté.',
+        'reglement' => 'Consulte le règlement officiel de Liberty Paris et prépare ta première scène RP.',
+        'faq' => 'Retrouve les réponses aux questions des joueurs de Liberty Paris.',
+        'forum' => 'Suis les discussions de la communauté et partage tes idées pour Liberty Paris.',
+        'gallery' => 'Découvre les scènes et les souvenirs des joueurs de Liberty Paris en images.',
+        'wiki' => 'Explore les guides et les métiers de Liberty Paris pour faire tes premiers pas en ville.',
+        'staff' => 'Découvre les membres de l’équipe qui accompagnent les joueurs de Liberty Paris.',
+        'news' => 'Retrouve les dernières actualités et les annonces du serveur Liberty Paris.',
+    ];
+    $public = isset($descriptions[$path]) || request()->is('news/*', 'wiki/*', 'forum/*', 'gallery/*');
+    if (isset($page) && $page instanceof \Azuriom\Models\Page) {
+        $public = ! $page->isRestricted();
+    }
+    if (request()->is('forum/profile/*', 'forum/users/*', '*/edit', '*/create')
+        || (isset($post) && $post instanceof \Azuriom\Models\Post && ! $post->isPublished())) {
+        $public = false;
+    }
+    $clean = static fn ($value) => \Illuminate\Support\Str::squish(strip_tags(html_entity_decode(
+        (string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'
+    )));
+    $title = $public && $path !== '/' ? $clean($__env->yieldContent('title')) : '';
+    $title = $title !== '' ? $title.' | '.$site : $site.' — Garry’s Mod';
+    $description = $public ? $clean($__env->yieldContent('description')) : '';
+    $section = $public ? (request()->segment(1) ?? '/') : '/';
+    $description = $description ?: ($descriptions[$section] ?? ($clean(setting('description')) ?: $descriptions['/']));
+    $description = \Illuminate\Support\Str::limit($description, 200);
+    $url = $public ? url()->current() : url('/');
+@endphp
+<meta name="description" content="{{ $description }}">
+<meta property="og:site_name" content="{{ $site }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="{{ $public && $__env->yieldContent('type') === 'article' ? 'article' : 'website' }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:image" content="{{ $banner }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $banner }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
