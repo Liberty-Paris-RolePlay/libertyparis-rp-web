@@ -29,7 +29,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="{{ favicon() }}">
+    <link rel="shortcut icon" href="{{ basename(favicon()) === 'jj.png' ? asset('libertyparis/media/logo-v1.webp') : favicon() }}">
+    @stack('preload')
 
     <!-- Scripts -->
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
