@@ -115,9 +115,11 @@
             <!-- Right Side Of Navbar -->
             <ul class="navbar-nav ml-auto flex-row navbar-socials">
                 @foreach(social_links() as $link)
-                    <a href="{{ $link->value }}" class="nav-link mx-2 fs-4" title="{{ $link->title }}" data-bs-toggle="tooltip" target="_blank" rel="noopener noreferrer">
-                        <i class="{{ $link->icon }}"></i>
-                    </a>
+                    <li class="nav-item">
+                        <a href="{{ $link->value }}" class="nav-link mx-2 fs-4" aria-label="{{ $link->title }}" title="{{ $link->title }}" data-bs-toggle="tooltip" target="_blank" rel="noopener noreferrer">
+                            <i class="{{ $link->icon }}" aria-hidden="true"></i>
+                        </a>
+                    </li>
                 @endforeach
             </ul>
         </div>

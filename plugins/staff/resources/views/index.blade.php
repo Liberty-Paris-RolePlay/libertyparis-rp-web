@@ -16,6 +16,7 @@
 @endpush
 
 @section('content')
+    <h1>L’équipe de Liberty Paris</h1>
     <div class="row g-0 mt-5" id="staff">
         @if($staffs->count() >= 1)
             @php

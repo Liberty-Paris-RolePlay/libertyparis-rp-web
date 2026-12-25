@@ -8,7 +8,7 @@
 
     <div class="card">
         <div class="card-body">
-            {!! $page->content !!}
+            {!! preg_replace('~<(/?)h1(?=[\s>])~i', '<$1h2', $page->content) !!}
         </div>
     </div>
 @endsection

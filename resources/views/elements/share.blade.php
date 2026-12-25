@@ -21,6 +21,15 @@
         || (isset($post) && $post instanceof \Azuriom\Models\Post && ! $post->isPublished())) {
         $public = false;
     }
+    if (isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page) {
+        $public = $page->category->is_enabled && $page->category->roles === null;
+    }
+    if (isset($discussion) && $discussion instanceof \Azuriom\Plugin\Forum\Models\Discussion) {
+        $public = $public && ! $discussion->forum->is_private && $discussion->forum->roles === null;
+    }
+    if (isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum) {
+        $public = $public && ! $forum->is_private && $forum->roles === null;
+    }
     $clean = static fn ($value) => \Illuminate\Support\Str::squish(strip_tags(html_entity_decode(
         (string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'
     )));
@@ -34,6 +43,11 @@
     $indexable = $public && ! request()->is('wiki/search', 'forum/search')
         && ! request()->hasAny(['q', 'search', 'token', 'signature', 'code']);
     $number = filter_var(request()->query('page'), FILTER_VALIDATE_INT);
+    if (($path === 'news' && isset($posts) && $posts->isEmpty())
+        || (isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page && ! \Azuriom\Support\PublicContent::hasText($page->content))
+        || (isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum && $forum->discussions->isEmpty() && $forum->forums->isEmpty())) {
+        $indexable = false;
+    }
     if ($indexable && $number > 1 && request()->is('forum', 'forum/*', 'gallery')) {
         $url .= '?page='.$number;
     }
@@ -53,6 +67,20 @@
             $website = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site, 'url' => $url];
         @endphp
         <script type="application/ld+json">@json($website)</script>
+        @php
+            $organization = ['@context' => 'https://schema.org', '@type' => 'Organization',
+                'name' => $site, 'url' => $url, 'logo' => site_logo(),
+                'sameAs' => ['https://discord.libertyparis-rp.fr/', 'https://tiktok.libertyparis-rp.fr/']];
+        @endphp
+        <script type="application/ld+json">@json($organization)</script>
+    @else
+        @php
+            $breadcrumb = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => $site, 'item' => url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $clean($__env->yieldContent('title')), 'item' => $url],
+            ]];
+        @endphp
+        <script type="application/ld+json">@json($breadcrumb)</script>
     @endif
 @else
     <meta name="robots" content="noindex">
