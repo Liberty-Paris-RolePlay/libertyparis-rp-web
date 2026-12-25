@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::permanentRedirect('/shop', 'https://boutique.libertyparis-rp.fr/');
 Route::get('/servers/{server}/activity', [HomeController::class, 'activity'])
     ->whereNumber('server')->name('servers.activity');
 
