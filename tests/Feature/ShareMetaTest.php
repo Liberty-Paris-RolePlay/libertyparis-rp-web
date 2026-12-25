@@ -20,11 +20,16 @@ class ShareMetaTest extends TestCase
 
     public function test_home_and_public_pages(): void
     {
-        $home = $this->renderShare('/?token=private', 'Accueil');
-        $this->assertStringContainsString('Liberty Paris — Garry’s Mod', $home);
+        $home = $this->renderShare('/?utm_source=discord', 'Accueil');
+        $this->assertStringContainsString('Serveur Garry’s Mod RP français', $home);
         $this->assertStringContainsString('summary_large_image', $home);
         $this->assertStringContainsString('https://libertyparis-rp.fr/storage/img/banniere.png', $home);
-        $this->assertStringNotContainsString('token=', $home);
+        $this->assertStringNotContainsString('utm_source', $home);
+        $this->assertStringContainsString('rel="canonical"', $home);
+        preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $home, $match);
+        $website = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('WebSite', $website['@type']);
+        $this->assertSame('https://libertyparis-rp.fr', $website['url']);
         $this->assertStringContainsString('réponses aux questions', $this->renderShare('/faq', 'FAQ'));
     }
 
@@ -37,9 +42,20 @@ class ShareMetaTest extends TestCase
         $this->assertStringNotContainsString('<script>', $html);
     }
 
+    public function test_search_and_pagination(): void
+    {
+        $search = $this->renderShare('/wiki/search?q=vip', 'Recherche');
+        $this->assertStringContainsString('content="noindex"', $search);
+        $this->assertStringNotContainsString('rel="canonical"', $search);
+        $forum = $this->renderShare('/forum/discussions/4?page=2&utm_source=discord', 'Discussion');
+        $this->assertStringContainsString('href="https://libertyparis-rp.fr/forum/discussions/4?page=2"', $forum);
+    }
+
     public function test_private_url_is_not_shared(): void
     {
         $html = $this->renderShare('/user/reset/secret?signature=secret', 'secret', 'secret');
         $this->assertStringNotContainsString('secret', $html);
+        $this->assertStringContainsString('content="noindex"', $html);
+        $this->assertStringNotContainsString('rel="canonical"', $html);
     }
 }
