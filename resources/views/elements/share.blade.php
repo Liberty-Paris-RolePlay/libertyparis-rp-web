@@ -25,13 +25,38 @@
         (string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'
     )));
     $title = $public && $path !== '/' ? $clean($__env->yieldContent('title')) : '';
-    $title = $title !== '' ? $title.' | '.$site : $site.' — Garry’s Mod';
+    $title = $title !== '' ? $title.' | '.$site : $site.' — Serveur Garry’s Mod RP français';
     $description = $public ? $clean($__env->yieldContent('description')) : '';
     $section = $public ? (request()->segment(1) ?? '/') : '/';
     $description = $description ?: ($descriptions[$section] ?? ($clean(setting('description')) ?: $descriptions['/']));
     $description = \Illuminate\Support\Str::limit($description, 200);
     $url = $public ? url()->current() : url('/');
+    $indexable = $public && ! request()->is('wiki/search', 'forum/search')
+        && ! request()->hasAny(['q', 'search', 'token', 'signature', 'code']);
+    $number = filter_var(request()->query('page'), FILTER_VALIDATE_INT);
+    if ($indexable && $number > 1 && request()->is('forum', 'forum/*', 'gallery')) {
+        $url .= '?page='.$number;
+    }
 @endphp
+@if($public)
+    <title>{{ $title }}</title>
+@elseif(request()->hasAny(['signature', 'token', 'code']))
+    <title>{{ $site }}</title>
+@else
+    <title>@yield('title') | {{ $site }}</title>
+@endif
+@if($indexable)
+    <link rel="canonical" href="{{ $url }}">
+    <meta name="robots" content="max-image-preview:large">
+    @if($path === '/')
+        @php
+            $website = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site, 'url' => $url];
+        @endphp
+        <script type="application/ld+json">@json($website)</script>
+    @endif
+@else
+    <meta name="robots" content="noindex">
+@endif
 <meta name="description" content="{{ $description }}">
 <meta property="og:site_name" content="{{ $site }}">
 <meta property="og:locale" content="fr_FR">

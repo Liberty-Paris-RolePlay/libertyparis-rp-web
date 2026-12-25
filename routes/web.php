@@ -8,11 +8,13 @@ use Azuriom\Http\Controllers\PostCommentController;
 use Azuriom\Http\Controllers\PostController;
 use Azuriom\Http\Controllers\PostLikeController;
 use Azuriom\Http\Controllers\ProfileController;
+use Azuriom\Http\Controllers\SitemapController;
 use Azuriom\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/servers/{server}/activity', [HomeController::class, 'activity'])
     ->whereNumber('server')->name('servers.activity');
 
