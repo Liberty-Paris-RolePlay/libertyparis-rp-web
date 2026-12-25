@@ -18,6 +18,20 @@ class ShareMetaTest extends TestCase
         return view('elements.share')->render();
     }
 
+    public function test_guides_have_distinct_metadata(): void
+    {
+        $guides = config('liberty-guides');
+        $this->assertSame(4, count(array_unique(array_column($guides, 'title'))));
+        $this->assertSame(4, count(array_unique(array_column($guides, 'description'))));
+        foreach ($guides as $slug => $guide) {
+            $html = $this->renderShare('/'.$slug, $guide['title'], $guide['description']);
+            $this->assertStringContainsString('<title>'.e($guide['title']).' | Liberty Paris</title>', $html);
+            $this->assertStringContainsString('content="'.e($guide['description']).'"', $html);
+            $this->assertStringContainsString('rel="canonical" href="'.url('/'.$slug).'"', $html);
+            $this->assertStringNotContainsString('noindex', $html);
+        }
+    }
+
     public function test_guide_has_its_own_canonical_url(): void
     {
         $guide = config('liberty-guides.metiers');
