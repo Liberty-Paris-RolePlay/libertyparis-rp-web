@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use Azuriom\Support\SettingsRepository;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class SettingsTest extends TestCase
 {
@@ -11,6 +11,8 @@ class SettingsTest extends TestCase
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $settings = [
             'foo' => 'bar',
             'null' => null,
@@ -22,8 +24,6 @@ class SettingsTest extends TestCase
         ];
 
         $this->repository = new SettingsRepository(collect($settings));
-
-        parent::setUp();
     }
 
     public function testHas(): void
@@ -42,6 +42,9 @@ class SettingsTest extends TestCase
 
     public function testSet(): void
     {
+        $this->repository->set('name', 'Liberty Paris');
+        $this->assertSame('Liberty Paris', config('mail.from.name'));
+
         $this->repository->set('key', 'value');
 
         $this->assertSame('value', $this->repository->get('key'));
