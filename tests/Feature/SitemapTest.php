@@ -23,6 +23,16 @@ class SitemapTest extends TestCase
             CREATE TABLE roles(id INTEGER);
             CREATE TABLE page_role(page_id INTEGER, role_id INTEGER);
             CREATE TABLE posts(slug TEXT, published_at TEXT, updated_at TEXT);
+            CREATE TABLE wiki_categories(id INTEGER, slug TEXT, roles TEXT, is_enabled INT);
+            CREATE TABLE wiki_pages(id INTEGER, category_id INT, slug TEXT, content TEXT, updated_at TEXT);
+            CREATE TABLE forum_forums(id INTEGER, roles TEXT, is_private INT);
+            CREATE TABLE forum_discussions(id INTEGER, forum_id INT, title TEXT, updated_at TEXT);
+            CREATE TABLE forum_posts(id INTEGER, discussion_id INT, content TEXT, updated_at TEXT);
+            INSERT INTO wiki_categories VALUES(1,'guides',NULL,1),(2,'interne','[2]',1);
+            INSERT INTO wiki_pages VALUES(1,1,'taxi',hex(zeroblob(55)),NULL),(2,2,'prive',hex(zeroblob(55)),NULL);
+            INSERT INTO forum_forums VALUES(1,NULL,0),(2,NULL,1);
+            INSERT INTO forum_discussions VALUES(1,1,'Bienvenue',NULL),(2,2,'Interne',NULL);
+            INSERT INTO forum_posts VALUES(1,1,'Bonjour','2026-03-03 14:15:16'),(2,2,'Secret',NULL);
             INSERT INTO pages VALUES(1,'reglement',1,'2026-01-02'),(2,'prive',1,NULL),(3,'brouillon',0,NULL);
             INSERT INTO roles VALUES(1);
             INSERT INTO page_role VALUES(2,1);
@@ -37,6 +47,14 @@ class SitemapTest extends TestCase
             $this->assertContains(url('/'.$slug), $urls);
             $this->assertSame(url('/'.$slug), route('guides.'.$slug));
             $this->assertNotEmpty($guide['sections']);
+        }
+        if (app('router')->has('wiki.pages.show')) {
+            $this->assertContains(url('/wiki/guides/taxi'), $urls);
+            $this->assertNotContains(url('/wiki/interne/prive'), $urls);
+        }
+        if (app('router')->has('forum.discussions.show')) {
+            $this->assertContains(url('/forum/discussions/1/bienvenue'), $urls);
+            $this->assertNotContains(url('/forum/discussions/2/interne'), $urls);
         }
         $this->assertContains(url('/news/annonce'), $urls);
         $this->assertNotContains(url('/prive'), $urls);

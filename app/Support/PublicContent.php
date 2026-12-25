@@ -41,7 +41,7 @@ final class PublicContent
             $pages = WikiPage::with('category')->whereHas('category', fn ($query) => $query->where('is_enabled', true));
             foreach ($pages->lazyById() as $page) {
                 if ($page->category->roles === null && self::hasText($page->content)) {
-                    $urls[route('wiki.pages.show', [$page->category, $page])] = $page->updated_at?->toAtomString();
+                    $urls[route('wiki.pages.show', [$page->category->slug, $page->slug])] = $page->updated_at?->toAtomString();
                 }
             }
         }
