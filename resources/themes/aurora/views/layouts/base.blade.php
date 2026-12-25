@@ -16,19 +16,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="@yield('description', setting('description', ''))">
+    @include('elements.share')
     <meta name="theme-color" content="{{ theme_config('color', '#00e0ff') }}">
     <meta name="author" content="Azuriom">
     @if(str_starts_with(\Azuriom\Azuriom::version(), '1.0.'))
         <meta http-equiv="refresh" content="1">
         @php themes()->changeTheme(null); @endphp
     @endif
-    <meta property="og:title" content="@yield('title')">
-    <meta property="og:type" content="@yield('type', 'website')">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ favicon() }}">
-    <meta property="og:description" content="@yield('description', setting('description', ''))">
-    <meta property="og:site_name" content="{{ site_name() }}">
     @stack('meta')
 
     <!-- CSRF Token -->
