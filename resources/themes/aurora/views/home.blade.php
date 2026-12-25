@@ -24,7 +24,7 @@
         </div>
     </div>
 
-    <div class="container content">
+    <main class="container content">
         @if($message)
             <div class="card mb-5">
                 <div class="card-body">
@@ -171,11 +171,26 @@
             @endpush
         @endif
 
+        <section class="mb-5" aria-labelledby="guides-title">
+            <h2 id="guides-title">Tes premiers pas sur Liberty Paris</h2>
+            <p>Sur notre serveur français Garry’s Mod en Semi-Serious RP, chaque rencontre peut lancer une histoire. Conduis un taxi, ouvre un commerce ou rejoins les secours. Ces guides t’aident à préparer ton arrivée en ville.</p>
+            <div class="row g-3">
+                @foreach(config('liberty-guides') as $path => $guide)
+                    <div class="col-md-6">
+                        <article class="card card-body h-100 position-relative">
+                            <h3 class="h5"><a class="stretched-link" href="{{ route('guides.'.$path) }}">{{ $guide['title'] }}</a></h3>
+                            <p class="mb-0">{{ $guide['description'] }}</p>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+        @if($posts->isNotEmpty())
         <h2 class="text-center text-uppercase mb-3">
             {{ trans('theme::theme.news.title') }}
         </h2>
 
-        @if($posts->isNotEmpty())
             <div class="row gy-3">
                 @foreach($posts as $post)
                     <div class="col-md-6">
@@ -217,8 +232,6 @@
                     </div>
                 @endforeach
             </div>
-        @else
-            <p class="text-center text-body-secondary">{{ trans('theme::theme.news.empty') }}</p>
         @endif
-    </div>
+    </main>
 @endsection
