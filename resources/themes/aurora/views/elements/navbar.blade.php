@@ -17,7 +17,7 @@
 
                     <li class="nav-item dropdown">
                         <a id="userDropdown" class="nav-link dropdown-toggle user-nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                            <img src="{{ auth()->user()->getAvatar(150) }}" class="rounded me-2" alt="{{ auth()->user()->name }}" height="24">
+                            <img src="{{ auth()->user()->getAvatar(150) }}" class="rounded me-2" alt="{{ auth()->user()->name }}" width="24" height="24">
                             <span class="text-truncate me-1">{{ Auth::user()->name }}</span>
                         </a>
 
@@ -71,7 +71,11 @@
     <div class="container">
         <a class="navbar-brand me-4" href="{{ route('home') }}">
             @if(setting('logo'))
-                <img src="{{ image_url(setting('logo')) }}" alt="Logo">
+                @if(basename(setting('logo')) === 'jj.png')
+                    <img src="{{ asset('libertyparis/media/logo-v1.webp') }}" width="75" height="75" alt="{{ site_name() }}">
+                @else
+                    <img src="{{ image_url(setting('logo')) }}" alt="{{ site_name() }}">
+                @endif
             @else
                 {{ site_name() }}
             @endif

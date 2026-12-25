@@ -13,7 +13,27 @@
         </div>
     @endif
 
-    <div class="home-header z-3" style="background: url('{{ setting('background') ? image_url(setting('background')) : 'https://via.placeholder.com/2000x500' }}') top / cover no-repeat">
+    @php
+        $background = setting('background');
+        $paris = basename((string) $background) === 'banniere.png';
+        $hero = $paris ? asset('libertyparis/media/paris-1536-v1.webp') : ($background ? image_url($background) : null);
+    @endphp
+    @if($paris)
+        @push('preload')
+            <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767px)" href="{{ asset('libertyparis/media/paris-768-v1.webp') }}">
+            <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="{{ $hero }}">
+        @endpush
+    @endif
+    <div class="home-header z-3">
+        @if($hero)
+            <picture>
+                @if($paris)
+                    <source media="(max-width: 767px)" srcset="{{ asset('libertyparis/media/paris-768-v1.webp') }}">
+                @endif
+                <img src="{{ $hero }}" fetchpriority="high" width="1536" height="1024" alt=""
+                     class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" style="object-position: top">
+            </picture>
+        @endif
         <div class="container h-100">
             <div class="h-100 row align-items-center justify-content-center">
                 <div class="col-md-5 z-3 text-center">
@@ -182,7 +202,7 @@
                         <div class="card mb-4">
                             @if($post->hasImage())
                                 <a href="{{ route('posts.show', $post->slug) }}">
-                                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="card-img-top">
+                                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="card-img-top" loading="lazy" decoding="async">
 
                                     <div class="card-body">
                                         <h3 class="card-title">{{ $post->title }}</h3>
