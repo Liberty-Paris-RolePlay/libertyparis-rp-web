@@ -14,20 +14,20 @@
         'news' => 'Retrouve les dernières actualités et les annonces du serveur Liberty Paris.',
     ];
     $public = isset($descriptions[$path]) || request()->is('news/*', 'wiki/*', 'forum/*', 'gallery/*');
-    if (isset($page) && $page instanceof \Azuriom\Models\Page) {
+    if (request()->routeIs('pages.show') && isset($page) && $page instanceof \Azuriom\Models\Page) {
         $public = ! $page->isRestricted();
     }
     if (request()->is('forum/profile/*', 'forum/users/*', '*/edit', '*/create')
-        || (isset($post) && $post instanceof \Azuriom\Models\Post && ! $post->isPublished())) {
+        || (request()->routeIs('posts.show') && isset($post) && $post instanceof \Azuriom\Models\Post && ! $post->isPublished())) {
         $public = false;
     }
-    if (isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page) {
+    if (request()->routeIs('wiki.pages.show') && isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page) {
         $public = $page->category->is_enabled && $page->category->roles === null;
     }
-    if (isset($discussion) && $discussion instanceof \Azuriom\Plugin\Forum\Models\Discussion) {
+    if (request()->routeIs('forum.discussions.show') && isset($discussion) && $discussion instanceof \Azuriom\Plugin\Forum\Models\Discussion) {
         $public = $public && ! $discussion->forum->is_private && $discussion->forum->roles === null;
     }
-    if (isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum) {
+    if (request()->routeIs('forum.show') && isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum) {
         $public = $public && ! $forum->is_private && $forum->roles === null;
     }
     $clean = static fn ($value) => \Illuminate\Support\Str::squish(strip_tags(html_entity_decode(
@@ -44,8 +44,8 @@
         && ! request()->hasAny(['q', 'search', 'token', 'signature', 'code']);
     $number = filter_var(request()->query('page'), FILTER_VALIDATE_INT);
     if (($path === 'news' && isset($posts) && $posts->isEmpty())
-        || (isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page && ! \Azuriom\Support\PublicContent::hasText($page->content))
-        || (isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum && $forum->discussions->isEmpty() && $forum->forums->isEmpty())) {
+        || (request()->routeIs('wiki.pages.show') && isset($page) && $page instanceof \Azuriom\Plugin\Wiki\Models\Page && ! \Azuriom\Support\PublicContent::hasText($page->content))
+        || (request()->routeIs('forum.show') && isset($forum) && $forum instanceof \Azuriom\Plugin\Forum\Models\Forum && $forum->discussions->isEmpty() && $forum->forums->isEmpty())) {
         $indexable = false;
     }
     if ($indexable && $number > 1 && request()->is('forum', 'forum/*', 'gallery')) {

@@ -2,20 +2,43 @@
 
 namespace Tests\Feature;
 
+use Azuriom\Plugin\Forum\Models\Discussion;
+use Azuriom\Plugin\Forum\Models\Forum;
 use Azuriom\Support\SettingsRepository;
 use Illuminate\Http\Request;
 use Tests\TestCase;
 
 class ShareMetaTest extends TestCase
 {
-    private function renderShare(string $path, string $title, string $description = ''): string
+    private function renderShare(string $path, string $title, string $description = '', array $data = [], string $name = ''): string
     {
         $this->app->instance(SettingsRepository::class, new SettingsRepository(collect(['name' => 'Liberty Paris'])));
         $this->app->instance('request', Request::create('https://libertyparis-rp.fr'.$path));
+        $route = (new \Illuminate\Routing\Route('GET', $path, fn () => null))->name($name);
+        request()->setRouteResolver(fn () => $route);
         view()->startSection('title', $title);
         view()->startSection('description', $description);
 
-        return view('elements.share')->render();
+        return view('elements.share', $data)->render();
+    }
+
+    public function test_forum_metadata_depends_on_the_displayed_resource(): void
+    {
+        (require base_path('vendor/autoload.php'))->addPsr4('Azuriom\\Plugin\\Forum\\', base_path('plugins/forum/src'));
+        $forum = (new Forum())->setRelation('discussions', collect())->setRelation('forums', collect());
+        $discussion = (new Discussion())->setRelation('forum', $forum);
+        foreach ([false, true] as $private) {
+            $forum->is_private = $private;
+            $home = $this->renderShare('/forum', 'Forum', '', compact('forum', 'discussion'), 'forum.home');
+            $this->assertStringContainsString('rel="canonical"', $home);
+            $this->assertStringNotContainsString('noindex', $home);
+            $show = $this->renderShare('/forum/test', 'Test', '', compact('forum'), 'forum.show');
+            $this->assertStringContainsString('noindex', $show);
+            $topic = $this->renderShare('/forum/discussions/1', 'Sujet', '', compact('discussion', 'forum'), 'forum.discussions.show');
+            $this->assertSame($private, str_contains($topic, 'noindex'));
+            $forum->setRelation('discussions', collect([$discussion]));
+        }
+        $this->assertStringContainsString('noindex', $this->renderShare('/forum/users/1', 'Profil'));
     }
 
     public function test_home_and_public_pages(): void
