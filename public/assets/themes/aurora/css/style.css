@@ -17,13 +17,6 @@ a {
     transition: color 0.3s ease-in-out;
 }
 
-main :is(p, li, .card-body, .markdown-body, .card-text, .lead) a:not(.btn, .nav-link, .dropdown-item),
-main a.stretched-link,
-footer a:not(.btn, .nav-link) {
-    text-decoration: underline;
-    text-underline-offset: .18em;
-}
-
 .home-header {
     position: relative;
     height: calc(100vh - 140px);
