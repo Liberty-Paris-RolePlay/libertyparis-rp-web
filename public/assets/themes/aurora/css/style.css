@@ -17,9 +17,17 @@ a {
     transition: color 0.3s ease-in-out;
 }
 
-#app > .lp-home-nav .lp-main-nav {
+.lp-home-nav .lp-account-bar .nav-item {
+    margin-inline: 0;
+}
+
+.lp-home-nav .container {
+    max-width: 1320px;
+}
+
+.lp-home-nav .lp-main-nav {
+    min-height: 101px;
     background-color: var(--lp-night, #102e33) !important;
-    box-shadow: none;
 }
 
 .lp-home-nav .navbar-brand .lp-tower {
@@ -28,11 +36,40 @@ a {
     width: auto;
 }
 
+.lp-home-nav .navbar-socials .nav-item {
+    margin-inline: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    .lp-home-nav .lp-main-nav .navbar-socials .nav-link {
+        margin-inline: 0 !important;
+        padding: .35rem;
+        font-size: 1.5rem !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .lp-home-nav .lp-main-nav {
+        min-height: 72px;
+        padding-block: .375rem;
+    }
+
+    .lp-home-nav .navbar-toggler {
+        padding: .35rem .6rem;
+        font-size: 1rem;
+    }
+
+    .lp-home-nav .navbar-toggler-icon {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+}
+
 .home-header {
     position: relative;
     isolation: isolate;
-    height: calc(100vh - 136px);
-    height: calc(100svh - 136px);
+    height: calc(100vh - 141px);
+    height: calc(100svh - 141px);
     min-height: 450px;
     background: linear-gradient(var(--lp-night, #102e33), #0b1730 38%, #0b1730 62%, #173849 88%, var(--bs-body-bg));
 }
@@ -48,7 +85,7 @@ a {
 
 .home-header .lp-scene {
     inset: 0;
-    background: none;
+    background: radial-gradient(ellipse at top, var(--lp-haze), transparent 62%);
 }
 
 .home-header .lp-wordmark {
