@@ -47,10 +47,18 @@ final class PublicContent
         }
 
         if (Route::has('forum.discussions.show')) {
-            $topics = Discussion::whereHas('forum', fn ($query) => $query->whereNull('roles')->where('is_private', false))
-                ->whereHas('posts', fn ($query) => $query->whereRaw("TRIM(content) <> ''"))
+            $topics = Discussion::whereHas('forum', fn ($forum) => $forum
+                ->where('is_private', false)
+                // ForumPolicy treats SQL NULL and JSON null as unrestricted.
+                ->where(fn ($roles) => $roles->whereNull('roles')->orWhere('roles', 'null')))
+                ->with(['posts' => fn ($posts) => $posts->select('id', 'discussion_id', 'content')
+                    ->orderBy('id')->limit(1)])
                 ->withMax('posts', 'updated_at');
             foreach ($topics->lazyById() as $topic) {
+                if (! self::hasText($topic->posts->first()?->content)) {
+                    continue;
+                }
+
                 $last = max($topic->getRawOriginal('updated_at'), $topic->posts_max_updated_at);
                 $urls[route('forum.discussions.show', $topic)] = $last ? substr($last, 0, 10) : null;
             }

@@ -30,9 +30,11 @@ class SitemapTest extends TestCase
             CREATE TABLE forum_posts(id INTEGER, discussion_id INT, content TEXT, updated_at TEXT);
             INSERT INTO wiki_categories VALUES(1,'guides',NULL,1),(2,'interne','[2]',1);
             INSERT INTO wiki_pages VALUES(1,1,'taxi',hex(zeroblob(55)),NULL),(2,2,'prive',hex(zeroblob(55)),NULL);
-            INSERT INTO forum_forums VALUES(1,NULL,0),(2,NULL,1);
-            INSERT INTO forum_discussions VALUES(1,1,'Bienvenue',NULL),(2,2,'Interne',NULL);
-            INSERT INTO forum_posts VALUES(1,1,'Bonjour','2026-03-03 14:15:16'),(2,2,'Secret',NULL);
+            INSERT INTO forum_forums VALUES(1,NULL,0),(2,NULL,1),(3,'null',0),(4,'[2]',0);
+            INSERT INTO forum_discussions VALUES(1,1,'Bienvenue',NULL),(2,2,'Interne',NULL),
+                (3,3,'Public',NULL),(4,4,'Restreint',NULL),(5,1,'Vide',NULL),(6,1,'Court',NULL),(7,1,'Absent',NULL);
+            INSERT INTO forum_posts VALUES(1,1,hex(zeroblob(55)),'2026-03-03 14:15:16'),(2,2,hex(zeroblob(55)),NULL),
+                (3,3,hex(zeroblob(55)),NULL),(4,4,hex(zeroblob(55)),NULL),(5,5,'<p>&nbsp;</p>',NULL),(6,6,'Salut',NULL);
             INSERT INTO pages VALUES(1,'reglement',1,'2026-01-02'),(2,'prive',1,NULL),(3,'brouillon',0,NULL);
             INSERT INTO roles VALUES(1);
             INSERT INTO page_role VALUES(2,1);
@@ -52,9 +54,11 @@ class SitemapTest extends TestCase
             $this->assertContains(url('/wiki/guides/taxi'), $urls);
             $this->assertNotContains(url('/wiki/interne/prive'), $urls);
         }
-        if (app('router')->has('forum.discussions.show')) {
-            $this->assertContains(url('/forum/discussions/1/bienvenue'), $urls);
-            $this->assertNotContains(url('/forum/discussions/2/interne'), $urls);
+        $this->assertTrue(app('router')->has('forum.discussions.show'));
+        $this->assertContains(url('/forum/discussions/1/bienvenue'), $urls);
+        $this->assertContains(url('/forum/discussions/3/public'), $urls);
+        foreach (['2/interne', '4/restreint', '5/vide', '6/court', '7/absent'] as $path) {
+            $this->assertNotContains(url('/forum/discussions/'.$path), $urls);
         }
         $this->assertContains(url('/news/annonce'), $urls);
         $this->assertNotContains(url('/prive'), $urls);
