@@ -3,7 +3,7 @@
 @section('title', trans('messages.home'))
 
 @section('app')
-    <header class="header">
+    <header class="header lp-home-nav">
         @include('elements.navbar')
     </header>
 
@@ -13,32 +13,14 @@
         </div>
     @endif
 
-    @php
-        $background = setting('background');
-        $paris = basename((string) $background) === 'banniere.png';
-        $hero = $paris ? asset('libertyparis/media/paris-1536-v1.webp') : ($background ? image_url($background) : null);
-    @endphp
-    @if($paris)
-        @push('preload')
-            <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767px)" href="{{ asset('libertyparis/media/paris-768-v1.webp') }}">
-            <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="{{ $hero }}">
-        @endpush
-    @endif
     <div class="home-header z-3">
-        @if($hero)
-            <picture>
-                @if($paris)
-                    <source media="(max-width: 767px)" srcset="{{ asset('libertyparis/media/paris-768-v1.webp') }}">
-                @endif
-                <img src="{{ $hero }}" fetchpriority="high" width="1536" height="1024" alt=""
-                     class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" style="object-position: top">
-            </picture>
-        @endif
         <div class="container h-100">
             <div class="h-100 row align-items-center justify-content-center">
-                <div class="col-md-5 z-3 text-center">
-                    <h1 class="text-primary fw-bold">{{ site_name() }}</h1>
-                    <p class="h5 text-light">{{ str_replace('La magie de paris', 'La magie de Paris', theme_config('subtitle') ?? '') }}</p>
+                <div class="col-12 z-3 text-center">
+                    <h1 class="visually-hidden">{{ site_name() }}</h1>
+                    <img class="lp-wordmark" src="{{ image_url('liberty-paris-logo-horizontal-952x256.png') }}?v=1"
+                         width="952" height="256" fetchpriority="high" alt="">
+                    <p class="h5 mb-0 lp-subtitle">{{ str_replace('La magie de paris', 'La magie de Paris', theme_config('subtitle') ?? '') }}</p>
                 </div>
             </div>
         </div>

@@ -70,7 +70,10 @@
 <nav class="navbar navbar-expand-md bg-dark-subtle lp-main-nav">
     <div class="container">
         <a class="navbar-brand me-4" href="{{ route('home') }}">
-            @if(setting('logo'))
+            @if(request()->routeIs('home'))
+                <img class="lp-tower" src="{{ asset('libertyparis/media/tour-v1.png') }}"
+                     width="300" height="505" alt="{{ site_name() }}">
+            @elseif(setting('logo'))
                 @if(basename(setting('logo')) === 'jj.png')
                     <img src="{{ asset('libertyparis/media/logo-v1.webp') }}" width="75" height="75" alt="{{ site_name() }}">
                 @else
