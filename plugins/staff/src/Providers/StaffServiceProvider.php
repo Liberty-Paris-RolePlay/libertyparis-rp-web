@@ -4,12 +4,11 @@ namespace Azuriom\Plugin\Staff\Providers;
 
 use Azuriom\Extensions\Plugin\BasePluginServiceProvider;
 use Azuriom\Models\Permission;
-use Azuriom\Plugin\Staff\Models\Setting;
 use Azuriom\Plugin\Staff\Models\Staff;
 use Azuriom\Plugin\Staff\Models\Tag;
+use Azuriom\Plugin\Staff\Support\StyleComposer;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 
 class StaffServiceProvider extends BasePluginServiceProvider
 {
@@ -44,6 +43,8 @@ class StaffServiceProvider extends BasePluginServiceProvider
 
         $this->registerAdminNavigation();
 
+        View::composer('staff::styles.*', StyleComposer::class);
+
         Relation::morphMap([
             'staff' => Staff::class,
             'tag'   => Tag::class,
@@ -75,15 +76,11 @@ class StaffServiceProvider extends BasePluginServiceProvider
     {
         return [
             'staff' => [
-                'name'       => trans('staff::admin.title'), // Traduction du nom de l'onglet
-                'type'       => 'dropdown',
-                'icon'       => 'bi bi-person-lines-fill', // Icône FontAwesome
-                'route'      => 'staff.admin.*', // Route de la page
-                'permission' => 'staff.staff', // (Optionnel) Permission nécessaire pour voir cet onglet
-                'items'      => [
-                    'staff.admin.index'      => trans('staff::admin.staff.index'),
-                    'staff.admin.tags.index' => trans('staff::admin.tag.index')
-                ],
+                'name'       => trans('staff::admin.title'),
+                'type'       => 'link',
+                'icon'       => 'bi bi-person-lines-fill',
+                'route'      => 'staff.admin.index',
+                'permission' => 'staff.admin',
             ],
         ];
     }

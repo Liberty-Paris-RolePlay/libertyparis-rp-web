@@ -1,34 +1,21 @@
 <?php
 
 use Azuriom\Plugin\Staff\Controllers\Admin\AdminController;
-use Azuriom\Plugin\Staff\Controllers\Admin\LinkController;
 use Azuriom\Plugin\Staff\Controllers\Admin\SettingController;
 use Azuriom\Plugin\Staff\Controllers\Admin\TagController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your plugin. These
-| routes are loaded by the RouteServiceProvider of your plugin within
-| a group which contains the "web" middleware group and your plugin name
-| as prefix. Now create something great!
-|
-*/
-
 Route::middleware('can:staff.admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
-    Route::resource('staff', AdminController::class)->except('index');
+    // Les formulaires vivent dans la page index : edit y redirige en ouvrant la bonne fiche.
+    Route::resource('staff', AdminController::class)->except(['index', 'create', 'show']);
     Route::post('staff/update-order', [AdminController::class, 'updateOrder'])->name('staff.update-order');
+    Route::post('staff/{staff}/attachments', [AdminController::class, 'storeAttachment'])->name('staff.attachments.store');
+    Route::post('attachments/{pendingId}', [AdminController::class, 'pendingAttachment'])->name('attachments.pending');
 
-    Route::resource('tags', TagController::class);
+    Route::resource('tags', TagController::class)->only(['store', 'edit', 'update', 'destroy']);
     Route::post('tags/update-order', [TagController::class, 'updateOrder'])->name('tags.update-order');
 
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
-
-    Route::resource('links', LinkController::class)->only('destroy');
-    Route::post('links/update-order', [LinkController::class, 'updateOrder'])->name('links.update-order');
 });
