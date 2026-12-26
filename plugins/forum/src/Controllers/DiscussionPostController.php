@@ -3,7 +3,6 @@
 namespace Azuriom\Plugin\Forum\Controllers;
 
 use Azuriom\Http\Controllers\Controller;
-use Azuriom\Models\ActionLog;
 use Azuriom\Notifications\AlertNotification;
 use Azuriom\Plugin\Forum\Models\Discussion;
 use Azuriom\Plugin\Forum\Models\Post;
@@ -39,7 +38,7 @@ class DiscussionPostController extends Controller
      */
     public function store(PostRequest $request, Discussion $discussion)
     {
-        if ($discussion->is_locked && ! $request->user()->isAdmin()) {
+        if ($discussion->is_locked && ! $request->user()->can('forum.discussions')) {
             throw new AuthorizationException();
         }
 
@@ -94,8 +93,6 @@ class DiscussionPostController extends Controller
     public function destroy(Discussion $discussion, Post $post)
     {
         $post->delete();
-
-        ActionLog::log('forum-post.deleted', $post);
 
         return to_route('forum.discussions.show', $discussion)
             ->with('success', trans('forum::messages.posts.status.deleted'));

@@ -54,10 +54,6 @@
                 @endforelse
             </div>
 
-            <div class="d-none" data-vote-step="3">
-                <p id="vote-result"></p>
-            </div>
-
             <div class="d-none" data-vote-step="server">
                 <p>{{ trans('vote::messages.server') }}</p>
 
@@ -147,7 +143,7 @@
                                 @endif
                                 {{ $reward->name }}
                             </th>
-                            <td>{{ $reward->chances }} %</td>
+                            <td>{{ $reward->chances }}</td>
                         </tr>
                     @endforeach
 
@@ -160,16 +156,7 @@
 @endsection
 
 @push('scripts')
-    @if($ipv6compatibility)
-        <script src="https://ipv6-adapter.com/api/v1/api.js" async defer></script>
-    @endif
-
-    <script src="{{ plugin_asset('vote', 'js/vote.js?v3') }}" defer></script>
-    @auth
-        <script>
-            window.username = '{{ $user->name }}';
-        </script>
-    @endauth
+    @include('vote::partials._scripts')
 @endpush
 
 @push('styles')
