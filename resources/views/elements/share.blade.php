@@ -13,8 +13,8 @@
         'staff' => 'Découvre les membres de l’équipe qui accompagnent les joueurs de Liberty Paris.',
         'news' => 'Retrouve les dernières actualités et les annonces du serveur Liberty Paris.',
     ];
-    $public = isset($descriptions[$path]) || isset(config('liberty-guides')[$path])
-        || request()->is('news/*', 'wiki/*', 'forum/*', 'gallery/*');
+    $descriptions += array_map(fn ($guide) => $guide['description'], config('liberty-guides'));
+    $public = isset($descriptions[$path]) || request()->is('news/*', 'wiki/*', 'forum/*', 'gallery/*');
     if (isset($page) && $page instanceof \Azuriom\Models\Page) {
         $public = ! $page->isRestricted();
     }
