@@ -49,7 +49,10 @@ export default defineConfig({
                 copyDist('bootstrap'),
                 copyDist('easymde'),
                 copyDist('@simonwep/pickr', 'pickr'),
-                copyGlob('bootstrap-icons/font/bootstrap-icons.css', 'bootstrap-icons'),
+                {
+                    ...copyGlob('bootstrap-icons/font/bootstrap-icons.css', 'bootstrap-icons'),
+                    transform: css => css.replace(/font-display:\s*block\b/, 'font-display: swap'),
+                },
                 copySubdir('bootstrap-icons/font/fonts', 'bootstrap-icons'),
                 copyPackage('tinymce'),
                 copyGlob('flatpickr/dist/*.css', 'flatpickr/css'),
