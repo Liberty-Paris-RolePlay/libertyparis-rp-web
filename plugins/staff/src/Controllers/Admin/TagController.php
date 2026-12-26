@@ -3,114 +3,63 @@
 namespace Azuriom\Plugin\Staff\Controllers\Admin;
 
 use Azuriom\Http\Controllers\Controller;
-use Azuriom\Plugin\Staff\Models\Staff;
 use Azuriom\Plugin\Staff\Models\Tag;
 use Azuriom\Plugin\Staff\Requests\TagRequest;
 use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\View\View
-     */
-    public function index()
-    {
-        $tags = Tag::orderBy('position')->get();
-
-        return view('staff::admin.tags.index', compact('tags'));
-    }
-
-    /**
-     * Update the order of the resources.
-     *
-     *
-     * @return \Illuminate\Http\Response
-     *
-     * @throws \Illuminate\Validation\ValidationException
-     */
     public function updateOrder(Request $request)
     {
         $this->validate($request, [
             'tags' => ['required', 'array'],
+            'tags.*.id' => ['required', 'integer'],
         ]);
 
-        $tags = $request->input('tags');
-
-        $tagPosition = 1;
-
-        foreach ($tags as $tag) {
-            $id = $tag['id'];
-            Tag::whereKey($id)->update([
-                'position' => $tagPosition++,
-            ]);
+        foreach (array_values($request->input('tags')) as $index => $tag) {
+            Tag::whereKey($tag['id'])->update(['position' => $index + 1]);
         }
+
+        return response()->noContent();
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function store(TagRequest $request)
     {
-    }
+        $tag = new Tag($request->validated());
+        $tag->position = (int) Tag::max('position') + 1;
+        $tag->save();
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    public function store(TagRequest $tagRequest)
-    {
-        Tag::create($tagRequest->validated());
+        // Création rapide depuis la fiche d'un membre : la page n'est pas rechargée.
+        if ($request->expectsJson()) {
+            return response()->json($tag->only('id', 'name', 'color'), 201);
+        }
 
-        return redirect()->route('staff.admin.tags.index')
+        return redirect()->route('staff.admin.index')
             ->with('success', trans('staff::admin.tag.created'));
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\View\View
+     * The edit form is a dialog of the main page: open it on this role.
      */
     public function edit(Tag $tag)
     {
-        return view('staff::admin.tags.edit', compact('tag'));
+        return redirect()->to(route('staff.admin.index').'#role-'.$tag->id);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     */
     public function update(TagRequest $request, Tag $tag)
     {
         $tag->update($request->validated());
 
-        return redirect()->route('staff.admin.tags.index')
+        return redirect()->route('staff.admin.index')
             ->with('success', trans('staff::admin.tag.updated'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     *
-     * @throws \Exception
-     */
     public function destroy(Tag $tag)
     {
-        $staffs = Staff::all();
-        foreach ($staffs as $staff) {
-            $staff->tags()->detach($tag);
-        }
+        $tag->staffs()->detach();
         $tag->delete();
 
-        return redirect()->route('staff.admin.tags.index')
+        return redirect()->route('staff.admin.index')
             ->with('success', trans('staff::admin.tag.deleted'));
     }
 }

@@ -1,27 +1,16 @@
-@php
-    $arrayTags = [];
-    if($staffs->count() >= 1){
-        foreach ($staffs as $staff){
-            if($staff->tags->count() >= 1){
-                foreach ($staff->tags as $tag){
-                    $arrayTags[] = $tag->pluck('id', 'name');
-                }
-            }
-        }
-    }
-@endphp
-<div class="row align-content-stretch gy-4">
-    @foreach($arrayTags[0] as $key => $value)
-        <div class="col-12  mt-4">
-            <h2 class="content-title py-2 px-3 rounded-3 border">{{$key}}</h2>
-        </div>
-        @foreach($staffs as $staff)
-            @foreach($staff->tags as $tag)
-                @if($tag->id == $value)
-                    @includeIf('staff::styles.atoms._rounded')
-                @endif
-            @endforeach
-        @endforeach
+@include('staff::styles._assets')
+<div class="staff-view {{ $staffClasses }}" style="{{ $staffVars }}">
+    @foreach($tags as $tag)
+        @php $members = $staffs->filter(fn ($member) => $member->tags->contains('id', $tag->id)); @endphp
+        @if($members->isNotEmpty())
+            <div class="staff-role-heading">
+                <span class="staff-role-name" style="background-color:{{ $tag->color }}">{{ $tag->name }}</span>
+            </div>
+            <div class="staff-cards">
+                @foreach($members as $staff)
+                    @include('staff::styles.atoms._rounded')
+                @endforeach
+            </div>
+        @endif
     @endforeach
-
 </div>
