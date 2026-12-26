@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200">
+  <defs>
+    <g id="mansarde">
+      <path d="M0 200V70h4l10-35h9V17h-2v-4h13v4h-2v18h56v-9h7v9h11l10 35h4v130Z"/>
+      <path d="M4 74h112M14 37h92" stroke="#304254" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M16 68V51l7-6 7 6v17m23 0V51l7-6 7 6v17m23 0V51l7-6 7 6v17" fill="#192c40"/>
+    </g>
+    <g id="duo" fill="#c5a25a">
+      <path d="M0 0h3v11H0zm4 0h3v11H4z"/>
+    </g>
+    <g id="dome">
+      <path d="M0 170V83h10v-6h5V61h-3v-4h4Q18 32 40 24v-8h-2l6-9V0h2v7l6 9h-2v8q22 8 24 33h4v4h-3v16h5v6h10v87Z"/>
+      <path d="M23 63v13m11-13v13m11-13v13m11-13v13m11-13v13" stroke="#0c1a2e" stroke-width="5"/>
+    </g>
+  </defs>
+  <g fill="#13263a">
+    <use href="#dome" x="222" y="12"/>
+    <use href="#dome" x="941" y="29"/>
+    <path d="M0 65h100V45h42v21h65v27h115V45h56v21h85v-8h42v37h90V68h75V46h34v20h110V40h58v32h184V56h92v9h52v135H0Z"/>
+  </g>
+  <g fill="#0b192c">
+    <use href="#mansarde" y="5"/><use href="#mansarde" x="120" y="33"/>
+    <use href="#mansarde" x="240" y="61"/><use href="#mansarde" x="360" y="28"/>
+    <use href="#mansarde" x="480" y="52"/><use href="#mansarde" x="600" y="40"/>
+    <use href="#mansarde" x="720" y="18"/><use href="#mansarde" x="840" y="46"/>
+    <use href="#mansarde" x="960" y="67"/><use href="#mansarde" x="1080" y="25"/>
+  </g>
+  <g opacity=".8">
+    <use href="#duo" x="20" y="58"/><use href="#duo" x="83" y="95"/>
+    <use href="#duo" x="145" y="117"/><use href="#duo" x="160" y="117"/>
+    <use href="#duo" x="333" y="114"/><use href="#duo" x="417" y="81"/>
+    <use href="#duo" x="500" y="105"/><use href="#duo" x="693" y="93"/>
+    <use href="#duo" x="740" y="71"/><use href="#duo" x="804" y="104"/>
+    <use href="#duo" x="820" y="104"/><use href="#duo" x="897" y="99"/>
+    <use href="#duo" x="980" y="120"/><use href="#duo" x="1173" y="78"/>
+  </g>
+</svg>

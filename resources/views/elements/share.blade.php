@@ -1,8 +1,8 @@
 @php
     $site = site_name();
-    $banner = url('/assets/libertyparis/media/partage-v2.jpg');
-    $alt = 'Liberty Paris, la tour Eiffel illuminée entre deux réverbères';
     $path = request()->path();
+    $banner = url('/assets/libertyparis/media/'.($path === '/' ? 'partage-v3.jpg' : 'partage-v2.jpg'));
+    $alt = $path === '/' ? 'Logo Liberty Paris sur fond bleu nuit' : 'Liberty Paris, la tour Eiffel illuminée entre deux réverbères';
     $descriptions = [
         '/' => 'Rejoins Liberty Paris sur Garry’s Mod. Découvre le serveur Semi-Serious RP, ses métiers et les histoires de la communauté.',
         'reglement' => 'Consulte le règlement officiel de Liberty Paris et prépare ta première scène RP.',
