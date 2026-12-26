@@ -23,7 +23,12 @@ COPY --chown=www-data:www-data . .
 COPY --from=assets --chown=www-data:www-data /app/public/assets/ /var/www/azuriom/public/assets/
 COPY --from=assets --chown=www-data:www-data /app/public/build/ /var/www/azuriom/public/build/
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
-RUN echo 'expose_php=Off' > "$PHP_INI_DIR/conf.d/azuriom.ini"
+RUN printf '%s\n' \
+    'expose_php=Off' \
+    'display_errors=Off' \
+    'upload_max_filesize=10M' \
+    'post_max_size=16M' \
+    > "$PHP_INI_DIR/conf.d/azuriom.ini"
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/azuriom-entrypoint
 
