@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::permanentRedirect('/shop', 'https://boutique.libertyparis-rp.fr/');
+foreach (config('liberty-guides') as $slug => $guide) {
+    Route::view('/'.$slug, 'guides.show', compact('slug', 'guide'))->name('guides.'.$slug);
+}
 Route::get('/servers/{server}/activity', [HomeController::class, 'activity'])
     ->whereNumber('server')->name('servers.activity');
 

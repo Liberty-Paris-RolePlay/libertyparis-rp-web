@@ -43,6 +43,11 @@ class SitemapTest extends TestCase
         $xml = simplexml_load_string($response->getContent());
         $urls = array_map('strval', $xml->xpath('//*[local-name()="loc"]'));
         $this->assertContains(url('/reglement'), $urls);
+        foreach (config('liberty-guides') as $slug => $guide) {
+            $this->assertContains(url('/'.$slug), $urls);
+            $this->assertSame(url('/'.$slug), route('guides.'.$slug));
+            $this->assertNotEmpty($guide['sections']);
+        }
         if (app('router')->has('wiki.pages.show')) {
             $this->assertContains(url('/wiki/guides/taxi'), $urls);
             $this->assertNotContains(url('/wiki/interne/prive'), $urls);
