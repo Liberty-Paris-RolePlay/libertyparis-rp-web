@@ -15,6 +15,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if($seasonal) data-lp-season="{{ $season }}" @endif>
 <head>
     <meta charset="utf-8">
+    @include('elements.image-drag')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('elements.share')
     <meta name="theme-color" content="{{ theme_config('color', '#00e0ff') }}">
