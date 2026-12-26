@@ -31,9 +31,13 @@
                                     <div class="text-center">
                                         <div
                                             class="img-hover-zoom img-hover-zoom--colorize w-100 {{ $settings['effect'] ?'hover': '' }}">
-                                            <img class="shadow" style="height: 210px"
-                                                 src="{{isset($staff->image) && $staff->image != null ? image_url('../staff/'.$staff->image) :  (game()->name() === 'Minecraft' ? 'https://mc-heads.net/avatar/'.$staff->name.'/100' : '') }}"
-                                                 alt="{{$staff->name}}">
+                                            @php($portrait = $staff->image ? \Azuriom\Support\Thumbnail::for('staff', $staff->image) : null)
+                                            @if($portrait)<a href="{{ image_url('../staff/'.$staff->image) }}">@endif
+                                            <img class="shadow" style="height: 210px; width: auto"
+                                                 src="{{ $portrait['url'] ?? (game()->name() === 'Minecraft' ? 'https://mc-heads.net/avatar/'.$staff->name.'/100' : '') }}"
+                                                 @if($portrait && $portrait['width']) width="{{ $portrait['width'] }}" height="{{ $portrait['height'] }}" @endif
+                     loading="lazy" decoding="async" alt="{{ $staff->name }}">
+                                            @if($portrait)</a>@endif
                                         </div>
                                     </div>
                                     <div class="card-body">

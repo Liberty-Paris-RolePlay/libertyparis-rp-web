@@ -8,9 +8,13 @@
         <div class="w-25 d-flex align-items-center justify-content-center mx-3 position-relative ">
             <div
                 class="w-100 img-hover-zoom img-hover-zoom--colorize {{ $settings['effect'] ?'hover': '' }}">
+                @php($portrait = $staff->image ? \Azuriom\Support\Thumbnail::for('staff', $staff->image) : null)
+                @if($portrait)<a href="{{ image_url('../staff/'.$staff->image) }}">@endif
                 <img class="w-100 h-100"
-                     src="{{isset($staff->image) && $staff->image != null ? image_url('../staff/'.$staff->image) :  (game()->name() === 'Minecraft' ? 'https://mc-heads.net/avatar/'.$staff->name.'/100' : '') }}"
-                     alt="{{$staff->name}}">
+                     src="{{ $portrait['url'] ?? (game()->name() === 'Minecraft' ? 'https://mc-heads.net/avatar/'.$staff->name.'/100' : '') }}"
+                     @if($portrait && $portrait['width']) width="{{ $portrait['width'] }}" height="{{ $portrait['height'] }}" @endif
+                     loading="lazy" decoding="async" alt="{{ $staff->name }}">
+                @if($portrait)</a>@endif
             </div>
         </div>
         <div class="w-75">

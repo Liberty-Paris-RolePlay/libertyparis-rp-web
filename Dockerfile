@@ -11,8 +11,9 @@ FROM composer:2 AS composer
 
 FROM php:8.3-apache-bookworm
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev libzip-dev unzip \
-    && docker-php-ext-install -j"$(nproc)" bcmath opcache pdo_mysql pdo_pgsql zip \
+    && apt-get install -y --no-install-recommends libpq-dev libzip-dev unzip libjpeg62-turbo-dev libpng-dev libwebp-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" gd bcmath opcache pdo_mysql pdo_pgsql zip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 

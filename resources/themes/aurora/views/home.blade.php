@@ -73,7 +73,10 @@
                         @endphp
                         <article class="lp-server mb-3">
                             <div class="lp-server-photo">
-                                <img src="{{ asset('libertyparis/banque-de-paris.jpg') }}" loading="lazy" alt="">
+                                <img src="{{ asset('libertyparis/media/banque-512-v1.webp') }}"
+                                     srcset="{{ asset('libertyparis/media/banque-512-v1.webp') }} 512w, {{ asset('libertyparis/media/banque-1024-v1.webp') }} 1024w"
+                                     sizes="(max-width: 767px) 112vw, 512px"
+                                     width="512" height="288" loading="lazy" decoding="async" alt="">
                                 <span data-online="{{ trans('theme::theme.server.online') }}" data-offline="{{ trans('messages.server.offline') }}"
                                       class="lp-server-status {{ $online ? 'is-online' : '' }}">
                                     {{ $online ? trans('theme::theme.server.online') : trans('messages.server.offline') }}

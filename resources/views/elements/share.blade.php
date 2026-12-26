@@ -1,6 +1,6 @@
 @php
     $site = site_name();
-    $banner = url('/assets/libertyparis/media/partage-v1.jpg');
+    $banner = url('/assets/libertyparis/media/partage-v2.jpg');
     $alt = 'Liberty Paris, la tour Eiffel illuminée entre deux réverbères';
     $path = request()->path();
     $descriptions = [
@@ -69,7 +69,7 @@
         <script type="application/ld+json">@json($website)</script>
         @php
             $organization = ['@context' => 'https://schema.org', '@type' => 'Organization',
-                'name' => $site, 'url' => $url, 'logo' => site_logo(),
+                'name' => $site, 'url' => $url, 'logo' => url('/assets/libertyparis/media/organisation-v1.png'),
                 'sameAs' => ['https://discord.libertyparis-rp.fr/', 'https://tiktok.libertyparis-rp.fr/']];
         @endphp
         <script type="application/ld+json">@json($organization)</script>
@@ -95,7 +95,7 @@
 <meta property="og:image" content="{{ $banner }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="800">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ $alt }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title }}">
