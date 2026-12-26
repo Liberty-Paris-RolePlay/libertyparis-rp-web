@@ -11,7 +11,7 @@ return [
     ],
 
     'fields' => [
-        'chances' => 'Chances',
+        'chances' => 'Poids',
         'commands' => 'Commandes',
         'reward' => 'Récompense',
         'rewards' => 'Récompenses',
@@ -21,7 +21,7 @@ return [
     ],
 
     'errors' => [
-        'user' => 'Cet utilisateur n\'existe pas.',
+        'user' => 'Vous devez avoir un compte pour pouvoir voter.',
         'site' => 'Aucun site de vote n\'est disponible pour le moment.',
         'delay' => 'Vous avez déjà voté, vous pouvez voter à nouveau dans :time.',
         'auth' => 'Vous devez être connecté sur le site pour pouvoir voter.',
@@ -36,6 +36,6 @@ return [
     'goal' => ':current / :target votes',
 
     'notifications' => [
-        'top' => 'Félicitions, vous avez reçu ":reward" pour avoir été le meilleur voteur #:position du mois!',
+        'top' => 'Félicitations, vous avez reçu ":reward" pour avoir été le meilleur votant #:position du mois !',
     ],
 ];

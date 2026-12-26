@@ -3,6 +3,7 @@
 namespace Azuriom\Plugin\Wiki\Models;
 
 use Azuriom\Models\Role;
+use Azuriom\Models\Traits\AttachableParent;
 use Azuriom\Models\Traits\HasTablePrefix;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -18,8 +19,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $is_enabled
  * @property \Carbon\Carbon $created_at
  * @property \Carbon\Carbon $updated_at
- * @property \Azuriom\Plugin\Shop\Models\Category $parent
- * @property \Illuminate\Support\Collection|\Azuriom\Plugin\Shop\Models\Category[] $categories
+ * @property \Azuriom\Plugin\Wiki\Models\Category $parent
+ * @property \Illuminate\Support\Collection|\Azuriom\Plugin\Wiki\Models\Category[] $categories
  * @property \Illuminate\Support\Collection|\Azuriom\Plugin\Wiki\Models\Page[] $pages
  *
  * @method static \Illuminate\Database\Eloquent\Builder enabled()
@@ -27,7 +28,13 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Category extends Model
 {
+    use AttachableParent;
     use HasTablePrefix;
+
+    /**
+     * The relation name from the parent class to this class with attachments.
+     */
+    protected static string $attachableRelation = 'pages';
 
     /**
      * The table prefix associated with the model.

@@ -10,11 +10,18 @@ function toggleStep(step) {
 }
 
 function clearVoteAlert() {
-    document.getElementById('status-message').innerHTML = '';
+    document.getElementById('status-message').replaceChildren();
 }
 
 function displayVoteAlert(message, level) {
-    document.getElementById('status-message').innerHTML = '<div class="alert alert-' + level + '" role="alert">' + message + '</div>';
+    const statusMessage = document.getElementById('status-message');
+    const alert = document.createElement('div');
+
+    alert.classList.add('alert', 'alert-' + level);
+    alert.setAttribute('role', 'alert');
+    alert.textContent = message;
+
+    statusMessage.replaceChildren(alert);
 }
 
 function catchVoteError(error) {
@@ -89,11 +96,11 @@ function initVote() {
 
             voteDoneCallbacks.push(function () {
                 clearInterval(timer);
-            })
+            });
         }
 
         if (url.includes('{player}')) {
-            el.setAttribute('href', url.replace('{player}', window.username));
+            el.setAttribute('href', url.replace('{player}', encodeURIComponent(window.username)));
         }
 
         const clickListener = function (ev) {
@@ -121,7 +128,7 @@ function initVote() {
         voteDoneCallbacks.push(function () {
             el.removeEventListener('click', clickListener);
             el.removeEventListener('auxclick', clickListener);
-        })
+        });
     });
 }
 
@@ -132,7 +139,7 @@ function setupVoteTimers(name) {
         loaderIcon.classList.remove('d-none');
     }
 
-    axios.get(voteNameForm.action + '/' + name)
+    axios.get(voteNameForm.action + '/' + encodeURIComponent(name))
         .then(function (response) {
             toggleStep(2);
 
@@ -204,7 +211,8 @@ function refreshVote(url) {
 function rewardDelivered(message) {
     displayVoteAlert(message, 'success');
 
-    voteDoneCallbacks.forEach(function (callback) {
+    // Run and clear the callbacks, so listeners from earlier lookups don't pile up
+    voteDoneCallbacks.splice(0).forEach(function (callback) {
         callback();
     });
 
@@ -237,9 +245,9 @@ function showServerSelect(baseURL, servers) {
         });
 
         serverSelect.appendChild(button);
-    })
+    });
 
-    toggleStep('server')
+    toggleStep('server');
 }
 
 if (window.username) {

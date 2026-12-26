@@ -8,7 +8,6 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 
 class VoteChecker
 {
@@ -28,7 +27,7 @@ class VoteChecker
 
         $this->register(VoteVerifier::for('serveur-minecraft-vote.fr')
             ->setApiUrl('https://serveur-minecraft-vote.fr/api/v1/servers/{server}/vote/{ip}')
-            ->retrieveKeyByRegex('/^serveur-minecraft-vote\.fr\/serveurs\/[\w-]+\.(\d+).*/')
+            ->retrieveKeyByRegex('/^serveur-minecraft-vote\.fr\/serveur\/(\d+).*/')
             ->verifyByJson('canVote', false));
 
         $this->register(VoteVerifier::for('liste-serv-minecraft.fr')
@@ -41,20 +40,18 @@ class VoteChecker
             ->retrieveKeyByRegex('/^serveurs-minecraft\.org\/vote\.php\?id=(\d+)/')
             ->verifyByJson('votes', '1'));
 
-        $this->register(VoteVerifier::for('serveurs-mc.net')
-            ->setApiUrl('https://serveurs-mc.net/api/hasVote/{server}/{ip}/10')
-            ->retrieveKeyByRegex('/^serveurs-mc\.net\/serveur\/(\d+)/')
-            ->verifyByJson('hasVote', true));
-
-        $this->register(VoteVerifier::for('serveur-minecraft.fr')
-            ->setApiUrl('https://serveur-minecraft.fr/api-{server}_{ip}.json')
-            ->retrieveKeyByRegex('/^serveur-minecraft\.fr\/[\w-]+\.(\d+)/')
-            ->verifyByJson('status', 'Success'));
-
         $this->register(VoteVerifier::for('serveur-minecraft.com')
             ->setApiUrl('https://serveur-minecraft.com/api/1/vote/{server}/{ip}/json')
             ->retrieveKeyByRegex('/^serveur-minecraft\.com\/(\d+)/')
             ->verifyByJson('vote', '1'));
+
+        $this->register(VoteVerifier::for('minecraft-serveurs.com')
+            ->setApiUrl('https://minecraft-serveurs.com/api/v1/vote-check?ip={ip}&name={name}')
+            ->requireKey('api_key')
+            ->transformRequest(function (PendingRequest $request, User $user, Site $site) {
+                return $request->withToken($site->verification_key);
+            })
+            ->verifyByJson('voted', true));
 
         $this->register(VoteVerifier::for('serveursminecraft.org')
             ->setApiUrl('https://www.serveursminecraft.org/sm_api/peutVoter.php?id={server}&ip={ip}')
@@ -95,6 +92,11 @@ class VoteChecker
             ->requireKey('api_key')
             ->verifyByValue(1));
 
+        $this->register(VoteVerifier::for('minecraft.fr')
+            ->setApiUrl('https://minecraft.fr/wp-json/serveursmc/v1/votes/{name}?api_key={server}')
+            ->requireKey('api_key')
+            ->verifyByJson('has_voted', true));
+
         $this->register(VoteVerifier::for('discordtop.net')
             ->setApiUrl('https://api.discordtop.net/v7/check-vote?external_id={name}')
             ->requireKey('api_key')
@@ -102,11 +104,6 @@ class VoteChecker
                 return $request->withToken($site->verification_key);
             })
             ->verifyByJson('has_voted', true));
-
-        $this->register(VoteVerifier::for('hytale-servs.fr')
-            ->setApiUrl('https://hytale-servs.fr/api/v1/servers/vote-check?api_key={server}&player={name}')
-            ->requireKey('api_key')
-            ->verifyByJson('canClaim', true));
 
         $this->register(VoteVerifier::for('hytale-servers.best')
             ->setApiUrl('https://hytale-servers.best/api/vote-verification?server_id={server}&ip={ip}&duration=180')
@@ -131,33 +128,20 @@ class VoteChecker
             ->requireKey('api_key')
             ->verifyByValue(1));
 
-        $this->register(VoteVerifier::for('topminecraft.click')
-            ->setApiUrl('https://api.topminecraft.click/vote/v1/{server}/{ip}')
-            ->requireKey('api_key')
-            ->verifyByJson('has_vote', true));
+        foreach (['serveur-prive.net', 'private-server.net'] as $domain) {
+            $this->register(VoteVerifier::for($domain)
+                ->setApiUrl("https://{$domain}/api/v2/servers/{server}/votes/{ip}")
+                ->requireKey('api_key')
+                ->verifyByCallback(fn (Response $response) => $response->ok() && is_int($response->json('vote.voted_at'))));
+        }
 
-        $this->register(VoteVerifier::for('topminecraft.io')
-            ->setApiUrl('https://topminecraft.io/api/vote/{server}/{ip}')
-            ->requireKey('api_key')
-            ->verifyByJson('status', 'success'));
-
-        $this->register(VoteVerifier::for('serveur-prive.net')
-            ->setApiUrl('https://serveur-prive.net/api/v1/servers/{server}/votes/{ip}')
-            ->requireKey('api_key')
-            ->verifyByJson('success', true));
-
-        $this->register(VoteVerifier::for('serveur-prive-impulsion.net')
-            ->setApiUrl('https://serveur-prive-impulsion.net/api/servers/{server}/vote-status/{ip}')
+        $this->register(VoteVerifier::for('serveurly.com')
+            ->setApiUrl('https://serveurly.com/api/v1/votes/check?token={server}&username={name}&ip={ip}')
             ->requireKey('token')
-            ->verifyByJson('can_vote', false));
+            ->verifyByJson('data.has_voted', true));
 
         $this->register(VoteVerifier::for('top-serveurs.net')
             ->setApiUrl('https://api.top-serveurs.net/v1/votes/check-ip?server_token={server}&ip={ip}')
-            ->requireKey('token')
-            ->verifyByJson('code', 200));
-
-        $this->register(VoteVerifier::for('serveur-hytale.gg')
-            ->setApiUrl('https://serveur-hytale.gg/api/v1/votes/check-ip?server_token={server}&ip={ip}&duration=15')
             ->requireKey('token')
             ->verifyByJson('code', 200));
 
@@ -174,7 +158,7 @@ class VoteChecker
         $this->register(VoteVerifier::for('minecraft-server.net')
             ->requireKey('api_key')
             ->verifyByCallback(function (User $user, Site $site) {
-                $response = Http::post('https://minecraft-server.net/api/', [
+                $response = Http::timeout(5)->post('https://minecraft-server.net/api/', [
                     'action' => 'checkVote',
                     'key' => $site->verification_key,
                     'player' => $user->name,
@@ -184,15 +168,30 @@ class VoteChecker
             }));
 
         $this->register(VoteVerifier::for('playbase.pro')
-            ->setApiUrl('https://playbase.pro/api/vote/{server}/{ip}')
-            ->retrieveKeyByRegex('/\/(\d+)-/')
-            ->transformRequest(function (PendingRequest $request, User $user, Site $site) {
-                return $request->withToken($site->verification_key);
-            })
-            ->verifyByJson('date', true));
+            ->requireKey('api_key')
+            ->verifyByCallback(function (User $user, Site $site, array $ips) {
+                preg_match('/\/(\d+)-/', $site->url, $matches);
+                $serverId = $matches[1] ?? null;
+
+                if ($serverId === null) {
+                    return false;
+                }
+
+                foreach ($ips as $ip) {
+                    $response = Http::timeout(5)
+                        ->withToken($site->verification_key)
+                        ->get('https://playbase.pro/api/vote/'.rawurlencode($serverId).'/'.rawurlencode($ip));
+
+                    if ($response->json('date')) {
+                        return true;
+                    }
+                }
+
+                return false;
+            }));
 
         $this->register(VoteVerifier::for('topg.org')
-            ->retrieveKeyByCallback(fn () => null) // No key required
+            ->retrieveKeyByCallback(fn () => '') // No key required
             ->verifyByPingback(function (Request $request) {
                 $topgIp = gethostbyname('monitor.topg.org');
 
@@ -306,6 +305,19 @@ class VoteChecker
 
                 return $key === $site->verification_key && $voted === 1 ? $ip : null;
             }));
+
+        $this->register(VoteVerifier::for('playerpicked.com')
+            ->setApiUrl('https://playerpicked.com/api/vote/check?server={server}&ip={ip}&name={name}')
+            ->retrieveKeyByRegex('/^playerpicked\.com\/servers\/([\w-]+)/')
+            ->verifyByJson('has_voted', true));
+
+        $this->register(VoteVerifier::for('voxelrank.com')
+            ->setApiUrl('https://voxelrank.com/api/v1/votes/check?username={name}')
+            ->requireKey('api_key')
+            ->transformRequest(function (PendingRequest $request, User $user, Site $site) {
+                return $request->withHeader('X-Api-Key', $site->verification_key);
+            })
+            ->verifyByJson('voted_recently', true));
     }
 
     public function hasVerificationForSite(string $domain): bool
@@ -327,7 +339,7 @@ class VoteChecker
      */
     public function verifyVote(Site $site, User $user, string $requestIp): bool
     {
-        $host = $this->parseHostFromUrl($site->url);
+        $host = Site::hostFromUrl($site->url);
 
         if ($host === null) {
             return true;
@@ -336,6 +348,7 @@ class VoteChecker
         $verification = $this->getVerificationForSite($host);
 
         if ($verification === null) {
+            // Return true for site without verification (nothing to verify)
             return true;
         }
 
@@ -345,23 +358,6 @@ class VoteChecker
     protected function register(VoteVerifier $verifier): void
     {
         $this->sites[$verifier->getSiteDomain()] = $verifier;
-    }
-
-    public function parseHostFromUrl(string $rawUrl): ?string
-    {
-        $url = parse_url($rawUrl);
-
-        if ($url === false || ! array_key_exists('host', $url)) {
-            return null;
-        }
-
-        $host = $url['host'];
-
-        if (Str::startsWith($host, 'www.')) {
-            $host = substr($host, 4);
-        }
-
-        return $host;
     }
 
     /**
