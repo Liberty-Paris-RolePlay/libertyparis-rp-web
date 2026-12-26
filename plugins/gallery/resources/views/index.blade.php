@@ -15,7 +15,10 @@
                         <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
                             @foreach($category->links as $link)
                             <div class="col gallery-image">
-                                <img src="{{ $link->image->url() }}" class="img-small img-fluid rounded" alt="{{ $link->image->name }}" loading="lazy" decoding="async">
+                                @php($thumb = \Azuriom\Support\Thumbnail::for('img', $link->image->file))
+                                <a href="{{ $link->image->url() }}">
+                                    <img src="{{ $thumb['url'] }}" @if($thumb['width']) width="{{ $thumb['width'] }}" height="{{ $thumb['height'] }}" @endif class="img-small img-fluid rounded" alt="{{ $link->image->name }}" loading="lazy" decoding="async">
+                                </a>
                             </div>
                             @endforeach
                         </div>

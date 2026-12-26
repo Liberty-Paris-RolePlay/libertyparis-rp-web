@@ -68,7 +68,7 @@ class ShareMetaTest extends TestCase
         $home = $this->renderShare('/?utm_source=discord', 'Accueil');
         $this->assertStringContainsString('Serveur Garry’s Mod RP français', $home);
         $this->assertStringContainsString('summary_large_image', $home);
-        $this->assertStringContainsString('https://libertyparis-rp.fr/assets/libertyparis/media/partage-v1.jpg', $home);
+        $this->assertStringContainsString('https://libertyparis-rp.fr/assets/libertyparis/media/partage-v2.jpg', $home);
         $this->assertStringNotContainsString('utm_source', $home);
         $this->assertStringContainsString('rel="canonical"', $home);
         preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $home, $match);
