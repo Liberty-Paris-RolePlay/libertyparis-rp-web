@@ -38,13 +38,13 @@
             <div class="h-100 row align-items-center justify-content-center">
                 <div class="col-md-5 z-3 text-center">
                     <h1 class="text-primary fw-bold">{{ site_name() }}</h1>
-                    <p class="h5 text-light">{{ theme_config('subtitle') }}</p>
+                    <p class="h5 text-light">{{ str_replace('La magie de paris', 'La magie de Paris', theme_config('subtitle') ?? '') }}</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="container content">
+    <main class="container content">
         @if($message)
             <div class="card mb-5">
                 <div class="card-body">
@@ -240,5 +240,5 @@
         @else
             <p class="text-center text-body-secondary">{{ trans('theme::theme.news.empty') }}</p>
         @endif
-    </div>
+    </main>
 @endsection
