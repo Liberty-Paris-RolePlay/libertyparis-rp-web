@@ -3,6 +3,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
+    @include('elements.image-drag')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('elements.share')
     <meta name="theme-color" content="#3490DC">
