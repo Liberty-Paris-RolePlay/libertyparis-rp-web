@@ -30,6 +30,7 @@ class ShareMetaTest extends TestCase
         foreach ([false, true] as $private) {
             $forum->is_private = $private;
             $home = $this->renderShare('/forum', 'Forum', '', compact('forum', 'discussion'), 'forum.home');
+            $this->assertStringContainsString('partage-v2.jpg', $home);
             $this->assertStringContainsString('rel="canonical"', $home);
             $this->assertStringNotContainsString('noindex', $home);
             $show = $this->renderShare('/forum/test', 'Test', '', compact('forum'), 'forum.show');
@@ -68,7 +69,10 @@ class ShareMetaTest extends TestCase
         $home = $this->renderShare('/?utm_source=discord', 'Accueil');
         $this->assertStringContainsString('Serveur Garry’s Mod RP français', $home);
         $this->assertStringContainsString('summary_large_image', $home);
-        $this->assertStringContainsString('https://libertyparis-rp.fr/assets/libertyparis/media/partage-v2.jpg', $home);
+        $this->assertStringContainsString('https://libertyparis-rp.fr/assets/libertyparis/media/partage-v3.jpg', $home);
+        $this->assertStringContainsString('Logo Liberty Paris sur fond bleu nuit', $home);
+        $image = public_path('assets/libertyparis/media/partage-v3.jpg');
+        $this->assertSame([1200, 630], array_slice(getimagesize($image), 0, 2));
         $this->assertStringNotContainsString('utm_source', $home);
         $this->assertStringContainsString('rel="canonical"', $home);
         preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $home, $match);
