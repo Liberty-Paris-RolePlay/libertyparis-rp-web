@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="lp-scene-player" content="2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://player.twitch.tv; frame-src https://www.youtube.com https://player.twitch.tv; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Liberty Paris • Écran de scène</title>
+<style>html,body,#player,iframe{width:100%;height:100%;margin:0;border:0;background:#000;overflow:hidden}</style>
+<div id="player"></div>
+<script>
+"use strict";
+const parts = /^#(youtube|twitch)\/([A-Za-z0-9_-]+)\/(\d{1,10})$/.exec(location.hash);
+console.log("lpembed:boot");
+const ready = () => console.log("lpready:16:9");
+const error = () => console.log("lpembed:sdk-error");
+const sdk = document.createElement("script");
+sdk.onerror = error;
+if (parts && parts[1] === "youtube" && parts[2].length === 11) {
+  window.onYouTubeIframeAPIReady = function () {
+    console.log("lpembed:sdk");
+    const frame = document.createElement("iframe");
+    frame.title = "YouTube";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    const embed = new URL("https://www.youtube.com/embed/" + parts[2]);
+    embed.search = new URLSearchParams({enablejsapi:"1", origin:location.origin,
+      playsinline:"1", loop:"1", playlist:parts[2]}).toString();
+    frame.src = embed.href;
+    document.getElementById("player").appendChild(frame);
+    let needsSync = +parts[3] > 0;
+    new YT.Player(frame, {
+      events: {
+        onReady(e) {
+          console.log("lpembed:player");
+          const p=e.target;
+          p.mute();
+          p.playVideo();
+        },
+        onStateChange(e) {
+          if (e.data !== YT.PlayerState.PLAYING) return;
+          const duration=e.target.getDuration();
+          if (needsSync && duration>0) {
+            needsSync=false;
+            e.target.seekTo(+parts[3] % duration,true);
+          }
+          ready();
+        },
+        onAutoplayBlocked() { console.log("lpembed:autoplay"); },
+        onError(e) { console.log("lpyoutube:" + e.data); }
+      }
+    });
+  };
+  sdk.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(sdk);
+} else if (parts && parts[1] === "twitch" && /^[a-z0-9_]{1,25}$/.test(parts[2])) {
+  sdk.onload = function () {
+    console.log("lpembed:sdk");
+    const p = new Twitch.Player("player", {
+      channel:parts[2], parent:[location.hostname], width:"100%", height:"100%", muted:true, autoplay:true
+    });
+    p.addEventListener(Twitch.Player.PLAYING, ready);
+    p.addEventListener(Twitch.Player.OFFLINE, () => console.log("lpoffline"));
+    p.addEventListener(Twitch.Player.PLAYBACK_BLOCKED, () => console.log("lpembed:autoplay"));
+  };
+  sdk.src="https://player.twitch.tv/js/embed/v1.js";
+  document.head.appendChild(sdk);
+} else console.log("lpembed:bad-link");
+</script>
+</html>
