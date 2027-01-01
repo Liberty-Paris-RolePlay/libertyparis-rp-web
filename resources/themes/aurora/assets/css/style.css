@@ -27,7 +27,6 @@ a {
 
 .lp-home-nav .lp-main-nav {
     min-height: 101px;
-    background-color: var(--lp-night, #102e33) !important;
 }
 
 .lp-home-nav .navbar-brand .lp-tower {
@@ -64,44 +63,6 @@ a {
         height: 1.05rem;
     }
 }
-
-.home-header {
-    position: relative;
-    isolation: isolate;
-    height: calc(100vh - 141px);
-    height: calc(100svh - 141px);
-    min-height: 450px;
-    background: linear-gradient(var(--lp-night, #102e33), #0b1730 38%, #0b1730 62%, #173849 88%, var(--bs-body-bg));
-}
-
-.home-header::before {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: min(28%, 195px);
-    background: linear-gradient(transparent 65%, var(--bs-body-bg)),
-                url("../../../libertyparis/media/toits-v1.svg") center bottom / auto 100% repeat-x;
-}
-
-.home-header .lp-scene {
-    inset: 0;
-    background: radial-gradient(ellipse at top, var(--lp-haze), transparent 62%);
-}
-
-.home-header .lp-wordmark {
-    display: block;
-    width: min(85vw, 620px);
-    height: auto;
-    margin: 0 auto;
-}
-
-.home-header .lp-subtitle {
-    margin-top: clamp(1.25rem, 3vw, 2rem);
-    color: #f3f0e4;
-    line-height: 1.5;
-    text-wrap: balance;
-}
-
 
 .navbar-brand img {
     max-height: 75px;

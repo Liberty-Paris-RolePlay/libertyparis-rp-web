@@ -1,0 +1,99 @@
+/* Keep this cover and toits-v1.svg in sync between Aurora and the boutique. */
+.lp-cover {
+    --lp-cover-sky: var(--lp-night, #102e33);
+    --lp-cover-ground: #212529;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.lp-cover > header {
+    position: relative;
+    z-index: 1000;
+}
+
+.lp-cover nav.lp-main-nav {
+    background: var(--lp-cover-sky) !important;
+}
+
+.lp-cover .lp-cover-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 450px;
+    padding-block: 1.5rem 5rem;
+    background: linear-gradient(var(--lp-cover-sky), #0b1730 38%, #0b1730 62%, #173849 88%, var(--lp-cover-ground));
+}
+
+.lp-cover-hero::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(28%, 195px);
+    background: linear-gradient(transparent 65%, var(--lp-cover-ground)),
+        url("toits-v1.svg") center bottom / auto 100% repeat-x;
+    pointer-events: none;
+}
+
+.lp-cover .lp-cover-hero .lp-scene {
+    inset: 0;
+    background: radial-gradient(ellipse at top, var(--lp-haze, transparent), transparent 62%);
+}
+
+.lp-cover-hero > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.lp-cover-inner {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    align-self: stretch;
+    text-align: center;
+}
+
+.lp-cover-wordmark {
+    grid-row: 2;
+    display: block;
+    width: min(85vw, 620px);
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.lp-cover-copy {
+    grid-row: 3;
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.lp-cover .lp-cover-tagline {
+    margin: 0;
+    color: #f3f0e4;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+@media (max-width: 767.98px) {
+    .lp-cover .lp-cover-hero {
+        min-height: 400px;
+        padding-bottom: 4rem;
+    }
+}
+
+@media (max-width: 767.98px) and (max-height: 740px) {
+    .lp-cover .lp-cover-hero {
+        padding-top: 2rem;
+    }
+
+    .lp-cover-inner {
+        align-self: start;
+        grid-template-rows: auto auto;
+    }
+
+    .lp-cover-wordmark { grid-row: 1; }
+    .lp-cover-copy { grid-row: 2; }
+}
