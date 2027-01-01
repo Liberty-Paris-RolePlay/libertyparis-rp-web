@@ -1,4 +1,4 @@
-<div class="text-body bg-dark" data-bs-theme="dark">
+<div class="text-body lp-status-bar" data-bs-theme="dark">
     <div class="container">
         <div class="navbar navbar-expand-md py-0 lp-account-bar">
             <div class="navbar-nav me-auto">
@@ -67,7 +67,7 @@
     </div>
 </div>
 
-<nav class="navbar navbar-expand-md bg-dark-subtle lp-main-nav">
+<nav class="navbar navbar-expand-md lp-main-nav">
     <div class="container">
         <a class="navbar-brand me-4" href="{{ route('home') }}">
             @if(request()->routeIs('home'))

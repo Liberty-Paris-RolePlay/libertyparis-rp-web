@@ -30,12 +30,8 @@ html[data-lp-season] > body[data-bs-theme] {
     --bs-link-color-rgb: var(--lp-rgb);
     --bs-link-hover-color-rgb: 255, 255, 255;
 }
-[data-lp-season] :is(.header, .footer) .bg-dark-subtle,
-[data-lp-season] .lp-header nav.navbar {
+[data-lp-season] .footer .bg-dark-subtle {
     background: var(--lp-night) !important;
-}
-[data-lp-season] :is(.header, .lp-header) nav.navbar {
-    box-shadow: inset 0 -1px rgba(var(--lp-rgb), .32);
 }
 [data-lp-season] .donationGoal { background: linear-gradient(110deg, var(--lp-haze), transparent), var(--lp-night); }
 [data-lp-season] .goal-percent { background: rgba(var(--lp-rgb), .12); }
