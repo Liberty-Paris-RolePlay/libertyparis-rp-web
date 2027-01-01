@@ -52,6 +52,7 @@
     @include('elements.theme-color', ['color' => theme_config('color', '#00e0ff')])
     <link rel="stylesheet" href="{{ asset('libertyparis/seasons/style.css?v=5') }}">
     <link rel="stylesheet" href="{{ asset('libertyparis/navigation.css?v=3') }}">
+    <link rel="stylesheet" href="{{ asset('libertyparis/media/header.css') }}">
     @if($seasonal)
         <script defer src="{{ asset('libertyparis/seasons/theme.js?v=3') }}"></script>
     @endif

@@ -13,10 +13,6 @@
     z-index: 1000;
 }
 
-.lp-cover nav.lp-main-nav {
-    background: var(--lp-cover-sky) !important;
-}
-
 .lp-cover .lp-cover-hero {
     position: relative;
     isolation: isolate;

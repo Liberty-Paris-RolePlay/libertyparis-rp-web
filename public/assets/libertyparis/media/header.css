@@ -1,0 +1,20 @@
+/* Keep this public header in sync between Aurora and the boutique. */
+.lp-status-bar,
+nav.navbar.lp-main-nav {
+    background-color: #141619 !important;
+}
+
+.lp-status-bar :is(.lp-account-bar, .lp-top) {
+    min-height: 40px;
+}
+
+nav.navbar.lp-main-nav {
+    min-height: 101px;
+    box-shadow: inset 0 -1px rgba(var(--lp-rgb, 0, 224, 255), .32);
+}
+
+@media (max-width: 767.98px) {
+    nav.navbar.lp-main-nav {
+        min-height: 72px;
+    }
+}

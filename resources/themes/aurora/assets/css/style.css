@@ -25,10 +25,6 @@ a {
     max-width: 1320px;
 }
 
-.lp-home-nav .lp-main-nav {
-    min-height: 101px;
-}
-
 .lp-home-nav .navbar-brand .lp-tower {
     display: block;
     height: 70px;
@@ -49,7 +45,6 @@ a {
 
 @media (max-width: 767.98px) {
     .lp-home-nav .lp-main-nav {
-        min-height: 72px;
         padding-block: .375rem;
     }
 
