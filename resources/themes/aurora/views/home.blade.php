@@ -2,25 +2,29 @@
 
 @section('title', trans('messages.home'))
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('libertyparis/media/cover.css?v=1') }}">
+@endpush
+
 @section('app')
-    <header class="header lp-home-nav">
-        @include('elements.navbar')
-    </header>
+    <div class="lp-cover">
+        <header class="header lp-home-nav">
+            @include('elements.navbar')
 
-    @if(session('error'))
-        <div class="container pt-3">
-            @include('elements.session-alerts')
-        </div>
-    @endif
+            @if(session('error'))
+                <div class="container pt-3">
+                    @include('elements.session-alerts')
+                </div>
+            @endif
+        </header>
 
-    <div class="home-header z-3">
-        <div class="container h-100">
-            <div class="h-100 row align-items-center justify-content-center">
-                <div class="col-12 z-3 text-center">
-                    <h1 class="visually-hidden">{{ site_name() }}</h1>
-                    <img class="lp-wordmark" src="{{ image_url('liberty-paris-logo-horizontal-952x256.png') }}?v=1"
-                         width="952" height="256" fetchpriority="high" alt="">
-                    <p class="h5 mb-0 lp-subtitle">{{ str_replace('La magie de paris', 'La magie de Paris', theme_config('subtitle') ?? '') }}</p>
+        <div class="home-header lp-cover-hero">
+            <div class="container lp-cover-inner">
+                <h1 class="visually-hidden">{{ site_name() }}</h1>
+                <img class="lp-cover-wordmark" src="{{ image_url('liberty-paris-logo-horizontal-952x256.png') }}?v=1"
+                     width="952" height="256" fetchpriority="high" alt="">
+                <div class="lp-cover-copy">
+                    <p class="lp-cover-tagline">{{ str_replace('La magie de paris', 'La magie de Paris', theme_config('subtitle') ?? '') }}</p>
                 </div>
             </div>
         </div>
